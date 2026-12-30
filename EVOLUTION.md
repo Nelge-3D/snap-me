@@ -1,0 +1,88 @@
+# Évolution de SnapMe
+
+Ce journal note ce qui a changé depuis le Hack Day, pourquoi, et ce qu'on a mesuré. Aucun chiffre n'est estimé : si une chose n'a pas été vérifiée, c'est écrit.
+
+## Point de départ : la version du Hack Day
+
+- Étiquette `hackday-2026`, commit `51f6700`.
+- Prix **Best Open-Source AI Project**, Hacktoberfest Hack Day Libreville, 24 octobre 2026.
+- Ce commit a été envoyé sur GitHub le 25 octobre à 19h08. L'auteur l'a choisi comme version de référence. Elle contient de petites retouches.
+
+## En bref
+
+| Sujet | Avant | Maintenant | Pourquoi |
+|---|---|---|---|
+| Licence | aucune | Apache 2.0 | Sans licence, personne n'a le droit de réutiliser le code |
+| Photos par jour | 5 | 10 | 5 ne suffisent pas pour tester l'application |
+| Limite d'utilisation | dans le navigateur seulement | aussi sur le serveur | N'importe qui pouvait épuiser la clé Google |
+| Google surchargé | 1 nouvel essai immédiat | 2 nouveaux essais espacés | 14 appels sur 33 ont échoué pendant la mesure |
+| Tests automatiques | 0 | 21 | Vérifier qu'une correction ne casse rien |
+| Mesures | 6 appels, sans données gardées | outil qui enregistre chaque essai | Pouvoir prouver les chiffres annoncés |
+
+## 31 décembre 2026
+
+### 1. La licence Apache 2.0
+
+Le projet a gagné un prix open source, mais n'avait pas de licence. Apache 2.0 permet à tous d'utiliser, de modifier et même de vendre le code, à condition de garder le nom de l'auteur et de signaler les changements. Elle ajoute une protection sur les brevets que MIT n'a pas. Elle est gratuite.
+
+### 2. L'outil de mesure
+
+**Pourquoi.** On disait « 3 à 4 secondes » après 6 appels seulement, et on ne savait pas du tout si les réponses étaient justes.
+
+**Comment.** `npm run mesure` appelle Gemma avec les vraies consignes de l'application et enregistre chaque essai dans `mesures/resultats/`, même les mauvais.
+
+### 3. Première mesure : le vrai problème, ce sont les pannes
+
+20 essais sur 7 photos, vers 0h50 à Libreville, depuis un PC, sans nouvel essai en cas d'erreur.
+
+| Étape | Médiane | Pire cas | Essais réussis |
+|---|---|---|---|
+| Réduire la photo | 0,05 s | 0,06 s | 13 |
+| Trouver le mot | 1,82 s | 3,21 s | 13 sur 20 |
+| Écrire phrases et exercices | 5,50 s | 5,67 s | 6 sur 13 |
+| Parcours complet | 7,47 s | 8,83 s | 6 sur 20 |
+
+Ce qu'on apprend :
+
+- **14 appels sur 33 ont échoué** avec l'erreur HTTP 503 : le service de Google répond qu'il est indisponible. Seuls 6 parcours sur 20 sont allés au bout.
+- **La photo n'est pas le problème.** Elle passe d'environ 2,5 Mo à 20 Ko, en 0,05 s.
+- **Le plus long, ce sont les phrases**, pas la reconnaissance. Leur premier caractère arrive en 1,22 s, mais l'écran attend la fin, à 5,50 s. Les afficher au fur et à mesure réduirait l'attente ressentie.
+- Les 13 mots reçus étaient justes. Ce n'est **pas** un score d'exactitude : ce sont 6 objets faciles, vus plusieurs fois.
+
+Limites : une seule série, une seule heure de la journée. Les temps ne comptent que les essais réussis, et ni Vercel ni le téléphone.
+
+### 4. La limite côté serveur
+
+**Le problème.** Le quota de photos est gardé dans le navigateur. Il suffisait de vider le navigateur, ou d'appeler l'API directement, pour le contourner. La route des phrases acceptait aussi n'importe quel texte : elle pouvait servir d'accès gratuit à Gemma, avec notre clé.
+
+**Ce qui a changé.**
+
+- Par adresse internet : 10 photos par minute et 100 par jour. Une classe ou un réseau mobile partage souvent une seule adresse, donc la limite reste large.
+- Tous visiteurs confondus : 12 photos par minute.
+- Les photos trop lourdes et les fichiers qui ne sont pas des photos sont refusés avant d'appeler Google.
+- Quand Gemma trouve un mot, le serveur donne un jeton signé, valable une heure. Sans ce jeton, on ne peut pas demander de phrases.
+
+**Vérifié** avec un faux Google : du texte libre, un jeton absent, un PDF et un fichier trop lourd ont tous été refusés, sans aucun appel à Google. Après 10 photos, les suivantes reçoivent « Réessaie dans une minute ».
+
+**Limite de ce choix.** Les compteurs sont dans la mémoire du serveur. Si Vercel lance plusieurs serveurs, chacun compte de son côté, et tout repart de zéro au redémarrage. C'est un garde-fou, pas un compte exact. On a choisi cela pour ne rien ajouter : ni base de données, ni service, ni dépense. Une règle du pare-feu de Vercel peut le compléter.
+
+### 5. Les nouveaux essais en cas de panne
+
+Avant, l'application réessayait une seule fois, tout de suite, donc souvent pendant la même panne. Maintenant, elle attend environ 1 s, puis 3 s, et abandonne un appel bloqué après 20 s. Si le quota Google est épuisé, elle n'insiste pas.
+
+**Pas encore mesuré sur le vrai Google.** `npm run mesure:app` dira si le taux de réussite s'améliore. Le défaut connu : en cas de panne, l'attente s'allonge de quelques secondes.
+
+## Ce qui reste à faire
+
+- [ ] Relancer la mesure avec les nouveaux essais, à une autre heure aussi
+- [ ] Photographier les 50 objets et mesurer l'exactitude
+- [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache
+- [ ] Comparer Gemma à un ou deux autres modèles
+- [ ] Prévenir que les photos partent chez Google
+- [ ] Mettre à jour Next.js : la version 16.4.3 a des failles connues, de gravité modérée
+- [ ] Essai avec 3 à 5 adultes
+
+## Qui a fait quoi
+
+- **Louis-Gériel Ngabi** : l'idée, le produit, le choix de la licence, de la version de référence et du quota, et la mesure lancée sur son PC.
+- **Claude (Anthropic)** : l'écriture du code et des tests de cette étape, l'analyse des mesures et la rédaction de ce journal, à sa demande.

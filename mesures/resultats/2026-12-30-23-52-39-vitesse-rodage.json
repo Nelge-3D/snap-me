@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-30T23:52:39.214Z",
+  "version": "7ed53f8",
+  "modele": "gemma-4-26b-a4b-it",
+  "mode": "vitesse",
+  "lot": "rodage",
+  "resume": {
+    "essais": 20,
+    "echecsMot": 7,
+    "echecsPhrases": 7,
+    "reductionMs": {
+      "n": 13,
+      "mediane": 49.64420000000973,
+      "min": 41.70920000000001,
+      "pire": 59.37760000000708
+    },
+    "motPremierCaractereMs": {
+      "n": 13,
+      "mediane": 1489.834200000012,
+      "min": 1358.7381000000023,
+      "pire": 2953.5728
+    },
+    "motCompletMs": {
+      "n": 13,
+      "mediane": 1816.8207000000111,
+      "min": 1640.347099999999,
+      "pire": 3209.0672999999997
+    },
+    "phrasesPremierCaractereMs": {
+      "n": 6,
+      "mediane": 1219.8266000000003,
+      "min": 1158.0017999999982,
+      "pire": 1416.8552000000054
+    },
+    "phrasesCompletesMs": {
+      "n": 6,
+      "mediane": 5500.338149999996,
+      "min": 5208.977100000018,
+      "pire": 5666.308300000004
+    },
+    "toutMs": {
+      "n": 6,
+      "mediane": 7468.672500000004,
+      "min": 6971.18630000003,
+      "pire": 8829.387899999998
+    },
+    "octetsAvant": {
+      "n": 13,
+      "mediane": 2490895,
+      "min": 1636732,
+      "pire": 2571416
+    },
+    "octetsApres": {
+      "n": 13,
+      "mediane": 20551,
+      "min": 12849,
+      "pire": 27666
+    }
+  },
+  "essaisDetail": [
+    {
+      "essai": 1,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 41.70920000000001,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": 2953.5728,
+        "totalMs": 3209.0672999999997,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 2,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 40.50730000000112,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 3,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 59.04210000000057,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": 2762.8639999999996,
+        "totalMs": 3151.6345999999994,
+        "jetonsEntree": 635,
+        "jetonsSortie": 30,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1393.0069999999978,
+        "totalMs": 5618.711199999998,
+        "jetonsEntree": 198,
+        "jetonsSortie": 217,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 4,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 61.66270000000077,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 5,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 42.001100000001315,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 6,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 54.24569999999949,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 7,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 55.52929999999469,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 8,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 45.26849999999831,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": 1368.7840999999971,
+        "totalMs": 1650.0694999999978,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 9,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 48.77240000000165,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": 1543.0375000000058,
+        "totalMs": 1897.0866000000024,
+        "jetonsEntree": 635,
+        "jetonsSortie": 29,
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1210.7693,
+        "totalMs": 5518.953899999993,
+        "jetonsEntree": 197,
+        "jetonsSortie": 214,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 10,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 49.64420000000973,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": 1424.3350000000064,
+        "totalMs": 1816.9606000000058,
+        "jetonsEntree": 635,
+        "jetonsSortie": 30,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 11,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 49.34240000000864,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": 1548.1538,
+        "totalMs": 1853.8948999999993,
+        "jetonsEntree": 635,
+        "jetonsSortie": 28,
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 12,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 47.505100000009406,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": 1358.7381000000023,
+        "totalMs": 1640.347099999999,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1195.2452000000048,
+        "totalMs": 5476.145700000008,
+        "jetonsEntree": 197,
+        "jetonsSortie": 216,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 13,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 51.81130000000121,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": 1413.319199999998,
+        "totalMs": 1693.4915000000037,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 14,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 68.68869999999879,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 15,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 48.49090000000433,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "erreur": "HTTP 503"
+      },
+      "phrases": null
+    },
+    {
+      "essai": 16,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 50.02479999999923,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": 1662.0770000000048,
+        "totalMs": 1976.239300000001,
+        "jetonsEntree": 635,
+        "jetonsSortie": 29,
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1228.8839000000007,
+        "totalMs": 5481.722399999999,
+        "jetonsEntree": 197,
+        "jetonsSortie": 214,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 17,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 53.18260000000009,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": 1375.3309000000008,
+        "totalMs": 1753.041200000007,
+        "jetonsEntree": 635,
+        "jetonsSortie": 30,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1416.8552000000054,
+        "totalMs": 5666.308300000004,
+        "jetonsEntree": 198,
+        "jetonsSortie": 215,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 18,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 48.24780000001192,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": 1489.834200000012,
+        "totalMs": 1816.8207000000111,
+        "jetonsEntree": 635,
+        "jetonsSortie": 28,
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 19,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 53.093399999983376,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": 1627.5503000000026,
+        "totalMs": 1786.8213999999862,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "erreur": "HTTP 503"
+      }
+    },
+    {
+      "essai": 20,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 59.37760000000708,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": 1430.5738000000129,
+        "totalMs": 1702.831600000005,
+        "jetonsEntree": 635,
+        "jetonsSortie": 25,
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": 1158.0017999999982,
+        "totalMs": 5208.977100000018,
+        "jetonsEntree": 196,
+        "jetonsSortie": 203,
+        "phrases": 3,
+        "exercices": 2
+      }
+    }
+  ]
+}
