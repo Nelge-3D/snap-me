@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { compressImage } from "@/lib/compressImage";
-import type { DetailsResult, IdentifyResult } from "@/lib/types";
+import type { DetailsResult, IdentifyResponse } from "@/lib/types";
 import { SpeakButton } from "@/components/SpeakButton";
 import { ExerciseCard } from "@/components/ExerciseCard";
 import { LevelSelector } from "@/components/LevelSelector";
@@ -45,7 +45,7 @@ const THINKING_MESSAGES = [
 export default function Home() {
   const [status, setStatus] = useState<Status>("idle");
   const [preview, setPreview] = useState<string | null>(null);
-  const [identified, setIdentified] = useState<IdentifyResult | null>(null);
+  const [identified, setIdentified] = useState<IdentifyResponse | null>(null);
   const [details, setDetails] = useState<DetailsResult | null>(null);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -84,7 +84,7 @@ export default function Home() {
   }, [status]);
 
   async function fetchDetails(
-    idData: IdentifyResult,
+    idData: IdentifyResponse,
     thumbnailDataUrl: string
   ) {
     setDetailsError(null);
@@ -96,6 +96,7 @@ export default function Home() {
         body: JSON.stringify({
           objectEn: idData.objectEn,
           objectFr: idData.objectFr,
+          jeton: idData.jeton,
           level,
         }),
       });
@@ -110,7 +111,9 @@ export default function Home() {
       setStatus("done");
 
       saveSnapToHistory({
-        ...idData,
+        objectEn: idData.objectEn,
+        objectFr: idData.objectFr,
+        ipa: idData.ipa,
         ...detData,
         level,
         id: crypto.randomUUID(),
@@ -161,7 +164,7 @@ export default function Home() {
         throw new Error(body.error ?? "Erreur inconnue");
       }
 
-      const idData: IdentifyResult = await res.json();
+      const idData: IdentifyResponse = await res.json();
       recordSnap();
       setIdentified(idData);
       setSnapKey((k) => k + 1);

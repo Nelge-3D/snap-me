@@ -35,6 +35,9 @@ export type IdentifyResult = {
   ipa: string;
 };
 
+// Réponse de /api/snap : le mot, et le jeton à renvoyer pour demander les phrases.
+export type IdentifyResponse = IdentifyResult & { jeton: string };
+
 // Appel 2 (texte seul, en arrière-plan) : le reste du contenu pédagogique.
 export type DetailsResult = {
   sentences: { en: string; fr: string }[];

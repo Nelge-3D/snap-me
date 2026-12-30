@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/**/*.test.mjs\"",
-    "mesure": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mesure/mesurer.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/**/*.test.mjs\" \"lib/**/*.test.mjs\"",
+    "mesure": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mesure/mesurer.mjs",
+    "mesure:app": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mesure/mesurer.mjs vitesse --app"
   },
   "dependencies": {
     "@google/genai": "^2.31.0",
