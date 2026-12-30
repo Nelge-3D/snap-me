@@ -129,7 +129,7 @@ export default function Home() {
 
   async function handleFile(file: File) {
     if (!canSnapToday()) {
-      setError("Tu as utilisé tes 5 photos du jour. Reviens demain !");
+      setError(`Tu as utilisé tes ${DAILY_SNAP_QUOTA} photos du jour. Reviens demain !`);
       setStatus("error");
       return;
     }

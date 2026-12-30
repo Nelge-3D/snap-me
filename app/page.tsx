@@ -92,7 +92,7 @@ const FAQ = [
   },
   {
     q: "Est-ce gratuit ?",
-    a: "La démo est gratuite, avec une limite de 5 photos par jour pour garder le service ouvert à tous.",
+    a: "La démo est gratuite, avec une limite de 10 photos par jour pour garder le service ouvert à tous.",
   },
   {
     q: "Qui a créé Snap Me ?",

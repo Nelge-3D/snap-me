@@ -25,7 +25,7 @@ On retient mieux un mot attaché à un objet de son propre quotidien qu'un mot p
 5. Chaque exercice réussi rapporte de l'XP, qui débloque progressivement le passé puis le futur.
 6. Le snap est archivé dans un carnet stocké sur ton appareil.
 
-Un quota de 5 photos par jour est volontaire : il pousse à choisir un objet qui compte plutôt qu'à mitrailler, et crée une habitude quotidienne plutôt qu'un usage compulsif.
+Un quota de 10 photos par jour est volontaire : il pousse à choisir un objet qui compte plutôt qu'à mitrailler, et crée une habitude quotidienne plutôt qu'un usage compulsif.
 
 ## Deux modèles open-weights, aucun modèle propriétaire fermé
 

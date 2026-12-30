@@ -2,7 +2,7 @@
 import type { Level, Progress, Snap } from "./types";
 
 const STORAGE_KEY = "snapme:progress";
-export const DAILY_SNAP_QUOTA = 5;
+export const DAILY_SNAP_QUOTA = 10;
 export const MAX_STORED_SNAPS = 50; // garde-fou contre un localStorage qui déborde
 
 const EMPTY_SNAPS: Snap[] = [];

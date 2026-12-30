@@ -49,7 +49,7 @@ export function HomePhone({ className }: { className?: string }) {
           📸
         </div>
         <p className="text-sm font-medium">Prendre une photo</p>
-        <p className="text-[0.65rem] text-muted">1/5 photos aujourd&apos;hui</p>
+        <p className="text-[0.65rem] text-muted">1/10 photos aujourd&apos;hui</p>
       </div>
     </Phone>
   );
