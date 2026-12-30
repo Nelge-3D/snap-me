@@ -1,5 +1,6 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { GenerateContentParameters } from "@google/genai";
+import { avecEssais } from "./essais.ts";
 import type { DetailsResult, Exercise, IdentifyResult, Level } from "./types";
 
 export const MODEL = "gemma-4-26b-a4b-it";
@@ -143,14 +144,6 @@ export function parseDetails(raw: string): DetailsResult {
   return sanitizeDetails(JSON.parse(extractJson(raw)));
 }
 
-/** true pour une erreur serveur transitoire (5xx) ou de forme inconnue (réseau). */
-function isRetryable(err: unknown): boolean {
-  const message = err instanceof Error ? err.message : String(err);
-  const match = message.match(/"code"\s*:\s*(\d+)/);
-  if (!match) return true;
-  return Number(match[1]) >= 500;
-}
-
 let client: GoogleGenAI | null = null;
 
 function getClient(): GoogleGenAI {
@@ -164,17 +157,17 @@ function getClient(): GoogleGenAI {
   return client;
 }
 
-async function generateWithRetry(request: GenerateContentParameters) {
+// Un appel normal prend 2 à 6 s : au-delà de 20 s, on l'abandonne et on réessaie.
+const DELAI_MAX_MS = 20_000;
+
+function generateWithRetry(request: GenerateContentParameters) {
   const ai = getClient();
-  // Une erreur serveur transitoire (observée en test : 500 "Internal error")
-  // ne doit pas coûter toute la demande à l'utilisateur : on retente une fois.
-  try {
-    return await ai.models.generateContent(request);
-  } catch (err) {
-    if (!isRetryable(err)) throw err;
-    console.warn("Appel Gemma échoué, nouvelle tentative :", err);
-    return await ai.models.generateContent(request);
-  }
+  return avecEssais(() =>
+    ai.models.generateContent({
+      ...request,
+      config: { ...request.config, abortSignal: AbortSignal.timeout(DELAI_MAX_MS) },
+    })
+  );
 }
 
 /** base64Image: no "data:image/...;base64," prefix */

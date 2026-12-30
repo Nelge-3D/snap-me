@@ -4,6 +4,7 @@
 //   npm run mesure -- exactitude              photos de rodage
 //   npm run mesure -- exactitude --lot A      photos A des 50 objets (pour améliorer)
 //   npm run mesure -- exactitude --lot B      photos B (examen final seulement)
+//   npm run mesure:app                        20 essais comme dans l'application, nouveaux essais compris
 //
 // Options : --essais 20   --pause 4 (secondes entre deux essais, pour respecter le quota gratuit)
 // Les photos sont envoyées à Google. La clé est lue dans .env.local et n'est jamais affichée.
@@ -14,7 +15,7 @@ import { parseArgs } from "node:util";
 import dotenv from "dotenv";
 import sharp from "sharp";
 import { GoogleGenAI } from "@google/genai";
-import { FAST_CONFIG, MODEL, buildDetailsPrompt, buildIdentifyPrompt, parseDetails, parseIdentify } from "../../lib/gemma.ts";
+import { FAST_CONFIG, MODEL, buildDetailsPrompt, buildIdentifyPrompt, generateDetails, identifyObject, parseDetails, parseIdentify } from "../../lib/gemma.ts";
 import { estCorrect, intervalle95, lireAcceptes, lireCsv, resumer } from "./calculs.mjs";
 
 const RACINE = path.join(import.meta.dirname, "..", "..");
@@ -27,6 +28,7 @@ const { values: options, positionals } = parseArgs({
     lot: { type: "string", default: "rodage" },
     essais: { type: "string", default: "20" },
     pause: { type: "string", default: "4" },
+    app: { type: "boolean", default: false },
   },
 });
 const mode = positionals[0];
@@ -111,24 +113,34 @@ const pct = (x) => `${Math.round(x * 100)} %`;
 
 async function identifier(photo) {
   const image = await preparer(photo);
+  const debut = performance.now();
   const base = { photo: photo.nom, attendu: photo.attendu, reductionMs: image.reductionMs, octetsAvant: image.octetsAvant, octetsApres: image.octetsApres };
   try {
+    if (options.app) {
+      const mot = await identifyObject(image.base64, "image/jpeg");
+      return { ...base, premierMs: null, totalMs: performance.now() - debut, reponse: mot.objectEn, objectFr: mot.objectFr, correct: estCorrect(mot.objectEn, photo.attendu, photo.acceptes) };
+    }
     const appel = await appeler([{ inlineData: { mimeType: "image/jpeg", data: image.base64 } }, { text: buildIdentifyPrompt() }]);
     const { texte, ...mesures } = appel;
     const mot = parseIdentify(texte);
     return { ...base, ...mesures, reponse: mot.objectEn, objectFr: mot.objectFr, correct: estCorrect(mot.objectEn, photo.attendu, photo.acceptes) };
   } catch (err) {
-    return { ...base, erreur: decrireErreur(err) };
+    return { ...base, erreur: decrireErreur(err), echecApresMs: performance.now() - debut };
   }
 }
 
 async function detailler(mot) {
+  const debut = performance.now();
   try {
+    if (options.app) {
+      const d = await generateDetails(mot.reponse, mot.objectFr, "present");
+      return { premierMs: null, totalMs: performance.now() - debut, phrases: d.sentences.length, exercices: d.exercises.length };
+    }
     const { texte, ...mesures } = await appeler([{ text: buildDetailsPrompt(mot.reponse, mot.objectFr, "present") }]);
     const d = parseDetails(texte);
     return { ...mesures, phrases: d.sentences.length, exercices: d.exercises.length };
   } catch (err) {
-    return { erreur: decrireErreur(err) };
+    return { erreur: decrireErreur(err), echecApresMs: performance.now() - debut };
   }
 }
 
@@ -142,15 +154,15 @@ function enregistrer(contenu) {
   const date = new Date();
   const dossier = path.join(RACINE, "mesures", "resultats");
   mkdirSync(dossier, { recursive: true });
-  const nom = `${date.toISOString().slice(0, 19).replace(/[:T]/g, "-")}-${mode}-${lot}.json`;
-  writeFileSync(path.join(dossier, nom), JSON.stringify({ date: date.toISOString(), version, modele: MODEL, mode, lot, ...contenu }, null, 2) + "\n");
+  const nom = `${date.toISOString().slice(0, 19).replace(/[:T]/g, "-")}-${mode}-${lot}${options.app ? "-app" : ""}.json`;
+  writeFileSync(path.join(dossier, nom), JSON.stringify({ date: date.toISOString(), version, modele: MODEL, mode, lot, nouveauxEssais: options.app, ...contenu }, null, 2) + "\n");
   console.log(`\nDétail enregistré : mesures/resultats/${nom}`);
 }
 
 const { photos, manquants } = chargerPhotos();
 if (manquants.length) console.log(`Photos absentes (${manquants.length}) : ${manquants.join(", ")}`);
 if (photos.length === 0) arreter("Aucune photo à mesurer.");
-console.log(`Modèle : ${MODEL}. ${photos.length} photo(s), lot ${lot}. Les photos sont envoyées à Google.\n`);
+console.log(`Modèle : ${MODEL}. ${photos.length} photo(s), lot ${lot}. Nouveaux essais : ${options.app ? "oui, comme dans l'application" : "non"}. Les photos sont envoyées à Google.\n`);
 
 if (mode === "vitesse") {
   const lignes = [];
