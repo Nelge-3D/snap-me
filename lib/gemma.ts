@@ -2,13 +2,13 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { GenerateContentParameters } from "@google/genai";
 import type { DetailsResult, Exercise, IdentifyResult, Level } from "./types";
 
-const MODEL = "gemma-4-26b-a4b-it";
+export const MODEL = "gemma-4-26b-a4b-it";
 
 // Coupe le raisonnement interne de Gemma 4 (non documenté officiellement,
 // mais thoughtsTokenCount tombe à 0 et c'est stable sur 6 appels testés).
 // Gain mesuré : identify 9-13s -> ~3s, details 34-66s -> ~6s, JSON toujours
 // valide. thinkingBudget: 0 n'est lui pas supporté par ce modèle (400).
-const FAST_CONFIG = { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } };
+export const FAST_CONFIG = { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } };
 
 const TENSE_LABEL: Record<Level, string> = {
   present: "present tense",
@@ -18,7 +18,7 @@ const TENSE_LABEL: Record<Level, string> = {
 
 // Appel 1 : identification seule, image + quelques dizaines de tokens de
 // sortie. Rapide, pour afficher le mot à l'utilisateur sans attendre le reste.
-function buildIdentifyPrompt(): string {
+export function buildIdentifyPrompt(): string {
   return `You are a vision-based English vocabulary tutor for absolute beginner (A1) French speakers in Gabon.
 
 Look at the photo and pick exactly ONE English word that best names what the photo is about.
@@ -45,7 +45,7 @@ Output ONLY the JSON object. No markdown, no commentary.`;
 
 // Appel 2 : texte seul (pas d'image), déclenché juste après avec le mot déjà
 // identifié. Tâche plus simple pour le modèle, donc nettement plus rapide.
-function buildDetailsPrompt(
+export function buildDetailsPrompt(
   objectEn: string,
   objectFr: string,
   level: Level
@@ -134,6 +134,15 @@ function extractJson(raw: string): string {
   return withoutFences.slice(start, end + 1);
 }
 
+/** Réponse brute du modèle -> résultat vérifié. Lève une erreur si aucun JSON valide. */
+export function parseIdentify(raw: string): IdentifyResult {
+  return sanitizeIdentify(JSON.parse(extractJson(raw)));
+}
+
+export function parseDetails(raw: string): DetailsResult {
+  return sanitizeDetails(JSON.parse(extractJson(raw)));
+}
+
 /** true pour une erreur serveur transitoire (5xx) ou de forme inconnue (réseau). */
 function isRetryable(err: unknown): boolean {
   const message = err instanceof Error ? err.message : String(err);
@@ -189,8 +198,7 @@ export async function identifyObject(
   });
   console.log(`[gemma] identify: ${Date.now() - start}ms`);
 
-  const jsonStr = extractJson(response.text ?? "");
-  return sanitizeIdentify(JSON.parse(jsonStr));
+  return parseIdentify(response.text ?? "");
 }
 
 export async function generateDetails(
@@ -211,6 +219,5 @@ export async function generateDetails(
   });
   console.log(`[gemma] details: ${Date.now() - start}ms`);
 
-  const jsonStr = extractJson(response.text ?? "");
-  return sanitizeDetails(JSON.parse(jsonStr));
+  return parseDetails(response.text ?? "");
 }
