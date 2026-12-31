@@ -34,6 +34,7 @@ export type IdentifyResult = {
   objectEn: string;
   objectFr: string;
   ipa: string;
+  modele?: string; // celui qui a répondu : Gemma ou le secours
 };
 
 // Réponse de /api/snap : le mot, et le jeton à renvoyer pour demander les phrases.
@@ -43,4 +44,5 @@ export type IdentifyResponse = IdentifyResult & { jeton: string };
 export type DetailsResult = {
   sentences: { en: string; fr: string }[];
   exercises: Exercise[];
+  modele?: string;
 };

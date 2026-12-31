@@ -85,11 +85,11 @@ const FAQ = [
   },
   {
     q: "Que devient ma photo ?",
-    a: "Elle est réduite sur ton appareil, puis envoyée à Google, où le modèle Gemma 4 reconnaît l'objet. Avec l'offre gratuite utilisée ici, Google peut s'en servir pour améliorer ses produits. Ne photographie donc ni visages ni papiers personnels.",
+    a: "Elle est réduite sur ton appareil, puis envoyée à Google, où une IA reconnaît l'objet. Avec l'offre gratuite utilisée ici, Google peut s'en servir pour améliorer ses produits. Ne photographie donc ni visages ni papiers personnels.",
   },
   {
     q: "Quelle technologie est derrière ?",
-    a: "Gemma 4, le modèle ouvert de Google, reconnaît les objets et écrit les phrases. La voix vient de Kokoro-82M, qui tourne entièrement dans ton navigateur.",
+    a: "Gemma 4, le modèle ouvert de Google, reconnaît les objets et écrit les phrases. S'il est en panne, Gemini Flash-Lite, un modèle fermé de Google, prend le relais. La voix vient de Kokoro-82M, qui tourne entièrement dans ton navigateur.",
   },
   {
     q: "Sur quels appareils ça marche ?",

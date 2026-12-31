@@ -27,14 +27,16 @@ On retient mieux un mot attaché à un objet de son propre quotidien qu'un mot p
 
 Un quota de 10 photos par jour est volontaire : il pousse à choisir un objet qui compte plutôt qu'à mitrailler, et crée une habitude quotidienne plutôt qu'un usage compulsif.
 
-## Deux modèles open-weights, aucun modèle propriétaire fermé
+## Deux modèles ouverts d'abord, un modèle fermé en secours
 
-C'est l'argument central du projet : toute la chaîne de valeur IA repose sur des modèles ouverts.
+Le cœur du projet repose sur des modèles aux poids ouverts :
 
 - **[Gemma 4](https://ai.google.dev/gemma)** (Google DeepMind) pour la compréhension de l'image et la génération pédagogique, via l'API Gemini.
 - **[Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)** (Apache-2.0) pour la synthèse vocale, exécutée à 100% côté client via [Transformers.js](https://huggingface.co/docs/transformers.js), sans qu'aucune donnée audio ne soit envoyée à un serveur.
 
-Aucun service propriétaire fermé n'intervient dans le parcours d'un snap.
+Deux précisions. Gemma est ouvert, mais Snap Me l'appelle par l'API de Google, qui n'est pas un service ouvert. Et quand cette API ne répond pas avec Gemma, **Gemini 3.1 Flash-Lite**, un modèle fermé de Google, prend le relais : lors de nos mesures, 14 appels à Gemma sur 33 ont échoué. L'écran indique quel modèle a reconnu la photo. Les chiffres et les raisons sont dans [EVOLUTION.md](EVOLUTION.md).
+
+Avec l'offre gratuite de l'API, Google peut utiliser les photos envoyées pour améliorer ses produits : évite les visages et les papiers personnels.
 
 ## Le choix de la compression d'image
 
@@ -53,7 +55,7 @@ L'interface a évolué vers une palette claire (fond quasi blanc, accent orange,
 ## Usage de l'IA
 
 - **Pour construire le projet** : le code a été écrit avec l'aide de Claude Code (Anthropic, modèles Claude Sonnet 5 et 5.5), sous la direction de l'auteur, qui a défini le produit, relu les changements et testé l'application sur de vraies photos.
-- **Dans l'application** : Gemma 4 (via l'API Gemini) reconnaît l'objet et écrit les phrases et exercices, et Kokoro-82M génère la voix dans le navigateur.
+- **Dans l'application** : Gemma 4 (via l'API Gemini) reconnaît l'objet et écrit les phrases et exercices, avec Gemini 3.1 Flash-Lite en secours, et Kokoro-82M génère la voix dans le navigateur.
 - **Images** : les maquettes de référence de `docs/references/` ont été générées par IA et ont servi d'inspiration pour le design ; elles ne sont pas utilisées dans l'application. Le logo, les icônes et l'image de partage sont dessinés en code, et les captures sont de vraies captures de l'application.
 
 ## Stack technique
@@ -91,7 +93,7 @@ Ouvre [http://localhost:3000](http://localhost:3000) pour la landing, puis [/app
 - Pas de compte, pas de synchronisation entre appareils : la progression vit dans le navigateur utilisé.
 - Le carnet est plafonné à 50 snaps pour rester dans les limites raisonnables du `localStorage`.
 - Un seul mot est retenu par photo, même si plusieurs objets sont visibles : l'objet principal, ou un mot de groupe (« team », « family », « friends »...) quand la photo montre surtout des personnes ensemble.
-- La latence dépend de l'API Gemma 4. Mesurée avec le raisonnement interne minimal (`thinkingLevel: MINIMAL`) : environ 3 à 4 s pour identifier l'objet, puis 5 à 6 s pour les phrases et exercices. Elle peut varier selon la charge.
+- La latence dépend de l'API de Google. Mesurée depuis un PC à Libreville, le 31 décembre 2026 : 1,8 s en médiane pour trouver le mot avec Gemma, puis 5,5 s pour les phrases et exercices. Détail et limites dans [EVOLUTION.md](EVOLUTION.md).
 - L'app est installable sur l'écran d'accueil (manifest PWA) mais n'a pas de mode hors ligne : il faut du réseau pour la charger et pour identifier un objet.
 
 ## Suite envisagée
@@ -103,3 +105,7 @@ Ouvre [http://localhost:3000](http://localhost:3000) pour la landing, puis [/app
 ## Auteur
 
 Louis-Gériel Ngabi (Nelge 3D), développeur web et artiste 3D à Libreville, professeur d'anglais à l'English Language Institute.
+
+## Licence
+
+Code sous licence [Apache 2.0](LICENSE).

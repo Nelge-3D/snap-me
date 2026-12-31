@@ -127,7 +127,8 @@ export default function Home() {
         objectEn: idData.objectEn,
         objectFr: idData.objectFr,
         ipa: idData.ipa,
-        ...detData,
+        sentences: detData.sentences,
+        exercises: detData.exercises,
         level,
         id,
         imageDataUrl: thumbnailDataUrl,
@@ -271,7 +272,7 @@ export default function Home() {
               {status === "compressing" ? "Je prépare ta photo..." : THINKING_MESSAGES[thinkingMessageIndex]}
             </motion.p>
           </AnimatePresence>
-          <p className="mt-1 text-sm text-muted">Gemma 4 cherche l&apos;objet principal.</p>
+          <p className="mt-1 text-sm text-muted">Je cherche l&apos;objet principal.</p>
         </div>
       </main>
     );
@@ -304,6 +305,9 @@ export default function Home() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={preview} alt={identified.objectEn} className="aspect-[6/5] w-full rounded-3xl object-cover" />
             )}
+            <p className="mt-2 text-xs text-muted">
+              {identified.modele?.startsWith("gemma") ? "Reconnu par Gemma 4" : "Reconnu par Gemini Flash-Lite, en secours de Gemma 4"}
+            </p>
           </div>
 
           <div className="flex flex-col gap-5">

@@ -1,5 +1,7 @@
 # État du projet — Snap Me
 
+> **Document d'époque, écrit le 25 octobre 2026 au matin.** Plusieurs points ne sont plus vrais, dont la latence. L'état actuel est dans [EVOLUTION.md](../EVOLUTION.md).
+
 Rapport détaillé au 25 octobre 2026, veille/jour de la remise du **Hacktoberfest Hack Day Libreville 2026** (deadline 18h30 WAT).
 
 **Statut global : prêt pour la remise.** Flux complet testé bout en bout, déployé en production, dépôt GitHub public et à jour.

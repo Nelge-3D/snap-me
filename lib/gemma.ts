@@ -1,9 +1,12 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
-import type { GenerateContentParameters } from "@google/genai";
-import { avecEssais } from "./essais.ts";
+import type { Part } from "@google/genai";
+import { avecSecours } from "./essais.ts";
 import type { DetailsResult, Exercise, IdentifyResult, Level } from "./types";
 
 export const MODEL = "gemma-4-26b-a4b-it";
+// Modèle fermé de Google, appelé seulement quand Gemma ne répond pas. Choisi
+// après comparaison (voir EVOLUTION.md) : 17 parcours complets sur 20, contre 6.
+export const MODELE_SECOURS = "gemini-3.1-flash-lite";
 
 // Coupe le raisonnement interne de Gemma 4 (non documenté officiellement,
 // mais thoughtsTokenCount tombe à 0 et c'est stable sur 6 appels testés).
@@ -157,60 +160,43 @@ function getClient(): GoogleGenAI {
   return client;
 }
 
-// Un appel normal prend 2 à 6 s : au-delà de 20 s, on l'abandonne et on réessaie.
-const DELAI_MAX_MS = 20_000;
+// Un appel normal à Gemma prend 2 à 6 s : au-delà de 12 s, on passe au suivant.
+const DELAI_MAX_MS = 12_000;
+const ETAPES = [
+  { modele: MODEL, pauseAvantMs: 0 },
+  { modele: MODELE_SECOURS, pauseAvantMs: 0 },
+  { modele: MODEL, pauseAvantMs: 1500 },
+];
 
-function generateWithRetry(request: GenerateContentParameters) {
+/** `lire` fait partie de l'essai : une réponse illisible déclenche aussi le secours. */
+async function demander<T extends object>(
+  nom: string,
+  parts: Part[],
+  lire: (raw: string) => T
+): Promise<T & { modele: string }> {
   const ai = getClient();
-  return avecEssais(() =>
-    ai.models.generateContent({
-      ...request,
-      config: { ...request.config, abortSignal: AbortSignal.timeout(DELAI_MAX_MS) },
-    })
-  );
+  const start = Date.now();
+  const { resultat, modele } = await avecSecours(ETAPES, async (model) => {
+    const response = await ai.models.generateContent({
+      model,
+      contents: [{ role: "user", parts }],
+      config: { ...FAST_CONFIG, abortSignal: AbortSignal.timeout(DELAI_MAX_MS) },
+    });
+    return lire(response.text ?? "");
+  });
+  console.log(`[ia] ${nom}: ${Date.now() - start}ms (${modele})`);
+  return { ...resultat, modele };
 }
 
 /** base64Image: no "data:image/...;base64," prefix */
-export async function identifyObject(
-  base64Image: string,
-  mimeType: string
-): Promise<IdentifyResult> {
-  const start = Date.now();
-  const response = await generateWithRetry({
-    model: MODEL,
-    contents: [
-      {
-        role: "user",
-        parts: [
-          { inlineData: { mimeType, data: base64Image } },
-          { text: buildIdentifyPrompt() },
-        ],
-      },
-    ],
-    config: FAST_CONFIG,
-  });
-  console.log(`[gemma] identify: ${Date.now() - start}ms`);
-
-  return parseIdentify(response.text ?? "");
+export function identifyObject(base64Image: string, mimeType: string): Promise<IdentifyResult> {
+  return demander(
+    "identify",
+    [{ inlineData: { mimeType, data: base64Image } }, { text: buildIdentifyPrompt() }],
+    parseIdentify
+  );
 }
 
-export async function generateDetails(
-  objectEn: string,
-  objectFr: string,
-  level: Level
-): Promise<DetailsResult> {
-  const start = Date.now();
-  const response = await generateWithRetry({
-    model: MODEL,
-    contents: [
-      {
-        role: "user",
-        parts: [{ text: buildDetailsPrompt(objectEn, objectFr, level) }],
-      },
-    ],
-    config: FAST_CONFIG,
-  });
-  console.log(`[gemma] details: ${Date.now() - start}ms`);
-
-  return parseDetails(response.text ?? "");
+export function generateDetails(objectEn: string, objectFr: string, level: Level): Promise<DetailsResult> {
+  return demander("details", [{ text: buildDetailsPrompt(objectEn, objectFr, level) }], parseDetails);
 }

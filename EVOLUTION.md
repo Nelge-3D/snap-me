@@ -15,8 +15,8 @@ Ce journal note ce qui a changé depuis le Hack Day, pourquoi, et ce qu'on a mes
 | Licence | aucune | Apache 2.0 | Sans licence, personne n'a le droit de réutiliser le code |
 | Photos par jour | 5 | 10 | 5 ne suffisent pas pour tester l'application |
 | Limite d'utilisation | dans le navigateur seulement | aussi sur le serveur | N'importe qui pouvait épuiser la clé Google |
-| Google surchargé | 1 nouvel essai immédiat | 2 nouveaux essais espacés | 14 appels sur 33 ont échoué pendant la mesure |
-| Tests automatiques | 0 | 24 | Vérifier qu'une correction ne casse rien |
+| Google surchargé | 1 nouvel essai immédiat | un modèle de secours prend le relais | 14 appels sur 33 ont échoué pendant la mesure |
+| Tests automatiques | 0 | 26 | Vérifier qu'une correction ne casse rien |
 | Mesures | 6 appels, sans données gardées | outil qui enregistre chaque essai | Pouvoir prouver les chiffres annoncés |
 
 ## 31 décembre 2026
@@ -149,9 +149,19 @@ Prix calculé avec les jetons mesurés (1 441 + 198 en entrée, 27 + 209 en sort
 
 **Limite.** Les séries n'ont pas eu lieu à la même heure, et 7 photos faciles ne départagent pas l'exactitude.
 
+### 11. Le modèle de secours
+
+**Décision de l'auteur.** Gemma reste le premier choix, car il est ouvert. Gemini 3.1 Flash-Lite n'intervient que si Gemma échoue.
+
+**Comment.** Gemma, puis tout de suite Flash-Lite si Gemma est en panne, sans quota, illisible ou muet pendant 12 s, puis un dernier essai avec Gemma après 1,5 s. Cela remplace les nouveaux essais de la partie 5 : passer au secours évite d'attendre une panne.
+
+**Le prix de ce choix.** SnapMe n'est plus entièrement sur modèles ouverts. Le README le dit, et l'écran indique quel modèle a reconnu la photo.
+
+**Pas encore mesuré** sur le vrai Google : `npm run mesure:app` donnera le nouveau taux de réussite et le nombre d'appels au secours.
+
 ## Ce qui reste à faire
 
-- [ ] Décider du modèle de secours
+- [ ] Mesurer l'application avec le modèle de secours
 - [ ] Refaire les mesures à une autre heure, en journée
 - [ ] Photographier les 50 objets et mesurer l'exactitude
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache

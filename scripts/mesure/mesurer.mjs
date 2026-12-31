@@ -124,7 +124,7 @@ async function identifier(photo) {
   try {
     if (options.app) {
       const mot = await identifyObject(image.base64, "image/jpeg");
-      return { ...base, premierMs: null, totalMs: performance.now() - debut, reponse: mot.objectEn, objectFr: mot.objectFr, correct: estCorrect(mot.objectEn, photo.attendu, photo.acceptes) };
+      return { ...base, premierMs: null, totalMs: performance.now() - debut, modele: mot.modele, reponse: mot.objectEn, objectFr: mot.objectFr, correct: estCorrect(mot.objectEn, photo.attendu, photo.acceptes) };
     }
     const appel = await appeler([{ inlineData: { mimeType: "image/jpeg", data: image.base64 } }, { text: buildIdentifyPrompt() }]);
     const { texte, ...mesures } = appel;
@@ -140,7 +140,7 @@ async function detailler(mot) {
   try {
     if (options.app) {
       const d = await generateDetails(mot.reponse, mot.objectFr, "present");
-      return { premierMs: null, totalMs: performance.now() - debut, phrases: d.sentences.length, exercices: d.exercises.length };
+      return { modele: d.modele, premierMs: null, totalMs: performance.now() - debut, phrases: d.sentences.length, exercices: d.exercises.length };
     }
     const { texte, ...mesures } = await appeler([{ text: buildDetailsPrompt(mot.reponse, mot.objectFr, "present") }]);
     const d = parseDetails(texte);
@@ -184,6 +184,8 @@ if (mode === "vitesse") {
   const resume = {
     essais,
     echecsMot: essais - mots.length,
+    secoursMot: mots.filter((m) => m.modele && m.modele !== MODEL).length,
+    secoursPhrases: details.filter((l) => l.phrases.modele && l.phrases.modele !== MODEL).length,
     echecsPhrases: lignes.filter((l) => l.phrases?.erreur).length,
     reductionMs: resumer(mots.map((m) => m.reductionMs)),
     motPremierCaractereMs: resumer(mots.map((m) => m.premierMs ?? NaN)),
@@ -203,6 +205,7 @@ if (mode === "vitesse") {
   ligne("Phrases : réponse complète", resume.phrasesCompletesMs);
   ligne("Tout, de la photo aux exercices", resume.toutMs);
   console.log(`\nÉchecs : ${resume.echecsMot} mot(s), ${resume.echecsPhrases} série(s) de phrases, sur ${essais} essais.`);
+  if (options.app) console.log(`Modèle de secours utilisé : ${resume.secoursMot} mot(s), ${resume.secoursPhrases} série(s) de phrases.`);
   console.log("Non mesuré ici : le passage par Vercel et l'affichage sur le téléphone.");
   enregistrer({ resume, essaisDetail: lignes });
 } else {
