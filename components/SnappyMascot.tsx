@@ -5,15 +5,18 @@ import "./snappy.css";
 
 // images et durée : celles de assets/snappy/rendu.py et des clips du modèle 3D.
 const HUMEURS = {
-  neutral: { images: 30, duree: 3, boucle: true },
-  greet: { images: 20, duree: 1.5, boucle: false },
-  thinking: { images: 26, duree: 2.5, boucle: true },
-  discovery: { images: 15, duree: 1, boucle: false },
-  celebrate: { images: 20, duree: 1.5, boucle: false },
-  levelup: { images: 28, duree: 2.5, boucle: false },
-  encourage: { images: 18, duree: 1.5, boucle: false },
-  sleep: { images: 24, duree: 3, boucle: true },
+  neutral: { images: 40, duree: 3, boucle: true },
+  greet: { images: 32, duree: 1.5, boucle: false },
+  thinking: { images: 40, duree: 2.5, boucle: true },
+  discovery: { images: 24, duree: 1, boucle: false },
+  celebrate: { images: 32, duree: 1.5, boucle: false },
+  levelup: { images: 48, duree: 2.5, boucle: false },
+  encourage: { images: 32, duree: 1.5, boucle: false },
+  sleep: { images: 40, duree: 3, boucle: true },
 } as const;
+
+// Chaque fichier est une grille de 8 images par ligne (aussi écrit dans snappy.css).
+const COLONNES = 8;
 
 export type SnappyMood = keyof typeof HUMEURS;
 
@@ -51,14 +54,15 @@ export function SnappyMascot({
       <span
         key={humeur}
         className={`snappy-image ${economie ? "snappy-fixe" : "snappy-anime"}`}
-        onAnimationEnd={() => mood === "greet" && setSalutFini(true)}
+        onAnimationEnd={(e) => mood === "greet" && e.animationName === "snappy-lignes" && setSalutFini(true)}
         style={
           {
             "--bande": `url(/mascot/${humeur}.webp)`,
             "--fixe": `url(/mascot/${humeur}-fixe.webp)`,
-            "--images": images,
+            "--lignes": images / COLONNES,
             "--duree": `${duree}s`,
             "--tours": boucle ? "infinite" : 1,
+            "--tours-ligne": boucle ? "infinite" : images / COLONNES,
           } as CSSProperties
         }
       />

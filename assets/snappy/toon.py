@@ -17,5 +17,5 @@ def composer(paire,ext=15,inte=9,encre=(32,25,39)):
     out=c[...,:3].copy(); out[~plein]=encre; out[trait]=encre
     a=np.where(plein|trait,255,0).astype(np.uint8)
     im=Image.fromarray(np.dstack([out,a]).astype(np.uint8)); 
-    p=np.array(im).astype(float); p[...,:3]*=p[...,3:]/255; f=4; h=p.reshape(300,f,300,f,4).mean((1,3)); al=h[...,3:]; h[...,:3]=np.where(al>0,h[...,:3]*255/np.maximum(al,1e-6),0)
+    p=np.array(im).astype(float); p[...,:3]*=p[...,3:]/255; f=3; h=p.reshape(400,f,400,f,4).mean((1,3)); al=h[...,3:]; h[...,:3]=np.where(al>0,h[...,:3]*255/np.maximum(al,1e-6),0)
     return Image.fromarray(h.round().clip(0,255).astype(np.uint8))

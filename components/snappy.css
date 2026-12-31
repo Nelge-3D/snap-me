@@ -1,12 +1,19 @@
 /*
- * Snappy : chaque humeur est une bande d'images rendue depuis le modèle 3D.
+ * Snappy : chaque humeur est une grille d'images rendue depuis le modèle 3D.
  * Le cadre dépasse la case, pour laisser la place aux sauts et aux étoiles.
  */
 .snappy { display: inline-block; width: var(--snappy-size, 90px); height: var(--snappy-size, 90px); flex-shrink: 0; position: relative; vertical-align: middle; }
 .snappy-image { position: absolute; width: 142%; aspect-ratio: 1; left: -21%; bottom: -5%; background-repeat: no-repeat; pointer-events: none; }
-.snappy-anime { background-image: var(--bande); background-size: calc(var(--images) * 100%) 100%; animation: snappy-bande var(--duree) steps(var(--images), jump-none) var(--tours) both; }
+.snappy-anime {
+  background-image: var(--bande);
+  background-size: 800% calc(var(--lignes) * 100%);
+  animation:
+    snappy-colonnes calc(var(--duree) / var(--lignes)) steps(8, jump-none) var(--tours-ligne) both,
+    snappy-lignes var(--duree) steps(var(--lignes), jump-none) var(--tours) both;
+}
 .snappy-fixe { background-image: var(--fixe); background-size: 100% 100%; }
 .snappy-eclats { position: absolute; left: -11%; top: -4%; width: 30%; height: 30%; color: var(--accent); }
-@keyframes snappy-bande { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@keyframes snappy-colonnes { from { background-position-x: 0; } to { background-position-x: 100%; } }
+@keyframes snappy-lignes { from { background-position-y: 0; } to { background-position-y: 100%; } }
 /* Moins d'animations demandé : une image fixe, et la bande n'est pas téléchargée. */
 @media (prefers-reduced-motion: reduce) { .snappy-anime { background-image: var(--fixe); background-size: 100% 100%; animation: none; } }

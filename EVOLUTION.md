@@ -163,7 +163,9 @@ Prix calculé avec les jetons mesurés (1 441 + 198 en entrée, 27 + 209 en sort
 
 **Pourquoi.** L'auteur trouvait la surface 3D trop lisse, comme du plastique, et les contours peu nets. Il voulait un trait noir autour de chaque forme, comme dans un dessin animé.
 
-**Comment.** Le modèle et les animations ne changent pas, seul le rendu change : trois tons francs au lieu d'un dégradé, puis un trait d'encre calculé autour de chaque pièce (corps, viseur, œil, pieds, étoiles). Le trait est plus épais à l'extérieur. Le poids reste d'environ 1 Mo pour les huit animations.
+**Comment.** Le modèle et les animations ne changent pas, seul le rendu change : trois tons francs au lieu d'un dégradé, puis un trait d'encre calculé autour de chaque pièce (corps, viseur, œil, pieds, étoiles). Le trait est plus épais à l'extérieur.
+
+**Netteté.** Les images passent de 300 à 400 pixels, et de 10-15 à 13-24 images par seconde, car Snappy paraissait flou sur grand écran. Le poids total passe d'environ 1 à 1,8 Mo, toujours chargé au besoin.
 
 Au passage, les messages d'erreur de l'API sont maintenant en français.
 
