@@ -6,6 +6,8 @@
 //   npm run mesure -- exactitude --lot B      photos B (examen final seulement)
 //   npm run mesure:app                        20 essais comme dans l'application, nouveaux essais compris
 //
+//   npm run mesure -- vitesse --modele gemma-4-31b-it    autre modèle, pour comparer
+//
 // Options : --essais 20   --pause 4 (secondes entre deux essais, pour respecter le quota gratuit)
 // Les photos sont envoyées à Google. La clé est lue dans .env.local et n'est jamais affichée.
 import { execFileSync } from "node:child_process";
@@ -29,9 +31,11 @@ const { values: options, positionals } = parseArgs({
     essais: { type: "string", default: "20" },
     pause: { type: "string", default: "4" },
     app: { type: "boolean", default: false },
+    modele: { type: "string", default: MODEL },
   },
 });
 const mode = positionals[0];
+const modele = options.modele;
 const lot = options.lot.toLowerCase() === "rodage" ? "rodage" : options.lot.toUpperCase();
 const essais = Number(options.essais);
 const pauseMs = Number(options.pause) * 1000;
@@ -42,6 +46,8 @@ function arreter(message) {
 }
 
 if (!["vitesse", "exactitude"].includes(mode)) arreter("Usage : npm run mesure -- vitesse | exactitude [--lot A|B]");
+if (options.app && modele !== MODEL) arreter("--app mesure l'application telle qu'elle est : retire --modele.");
+if (!/^[a-z0-9.-]+$/.test(modele)) arreter("--modele doit être un nom de modèle, par exemple gemma-4-31b-it.");
 if (!["rodage", "A", "B"].includes(lot)) arreter("--lot doit être A, B ou rodage.");
 if (!Number.isInteger(essais) || essais < 1) arreter("--essais doit être un nombre entier positif.");
 if (!Number.isFinite(pauseMs) || pauseMs < 0) arreter("--pause doit être un nombre de secondes.");
@@ -85,7 +91,7 @@ async function appeler(parts) {
   let texte = "";
   let usage = null;
   const flux = await ai.models.generateContentStream({
-    model: MODEL,
+    model: modele,
     contents: [{ role: "user", parts }],
     config: { ...FAST_CONFIG, abortSignal: AbortSignal.timeout(DELAI_MAX_MS) },
   });
@@ -154,15 +160,15 @@ function enregistrer(contenu) {
   const date = new Date();
   const dossier = path.join(RACINE, "mesures", "resultats");
   mkdirSync(dossier, { recursive: true });
-  const nom = `${date.toISOString().slice(0, 19).replace(/[:T]/g, "-")}-${mode}-${lot}${options.app ? "-app" : ""}.json`;
-  writeFileSync(path.join(dossier, nom), JSON.stringify({ date: date.toISOString(), version, modele: MODEL, mode, lot, nouveauxEssais: options.app, ...contenu }, null, 2) + "\n");
+  const nom = `${date.toISOString().slice(0, 19).replace(/[:T]/g, "-")}-${mode}-${lot}${options.app ? "-app" : ""}${modele === MODEL ? "" : `-${modele}`}.json`;
+  writeFileSync(path.join(dossier, nom), JSON.stringify({ date: date.toISOString(), version, modele, mode, lot, nouveauxEssais: options.app, ...contenu }, null, 2) + "\n");
   console.log(`\nDétail enregistré : mesures/resultats/${nom}`);
 }
 
 const { photos, manquants } = chargerPhotos();
 if (manquants.length) console.log(`Photos absentes (${manquants.length}) : ${manquants.join(", ")}`);
 if (photos.length === 0) arreter("Aucune photo à mesurer.");
-console.log(`Modèle : ${MODEL}. ${photos.length} photo(s), lot ${lot}. Nouveaux essais : ${options.app ? "oui, comme dans l'application" : "non"}. Les photos sont envoyées à Google.\n`);
+console.log(`Modèle : ${modele}. ${photos.length} photo(s), lot ${lot}. Nouveaux essais : ${options.app ? "oui, comme dans l'application" : "non"}. Les photos sont envoyées à Google.\n`);
 
 if (mode === "vitesse") {
   const lignes = [];

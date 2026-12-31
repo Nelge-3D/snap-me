@@ -13,6 +13,7 @@ Cet outil appelle Gemma avec les consignes et les réglages réels de l'applicat
 ```bash
 npm run mesure -- vitesse              # 20 essais sur les 7 photos de rodage
 npm run mesure:app                     # pareil, avec les nouveaux essais de l'application
+npm run mesure -- vitesse --modele gemma-4-31b-it   # autre modèle, pour comparer
 npm run mesure -- exactitude           # vérifie l'outil sur ces 7 photos
 npm run mesure -- exactitude --lot A   # photos A : pour trouver et corriger les erreurs
 npm run mesure -- exactitude --lot B   # photos B : examen final

@@ -70,7 +70,20 @@ Limites : une seule série, une seule heure de la journée. Les temps ne compten
 
 Avant, l'application réessayait une seule fois, tout de suite, donc souvent pendant la même panne. Maintenant, elle attend environ 1 s, puis 3 s, et abandonne un appel bloqué après 20 s. Si le quota Google est épuisé, elle n'insiste pas.
 
-**Pas encore mesuré sur le vrai Google.** `npm run mesure:app` dira si le taux de réussite s'améliore. Le défaut connu : en cas de panne, l'attente s'allonge de quelques secondes.
+**Mesuré sur le vrai Google**, 20 essais, vers 1h15 à Libreville, environ 25 minutes après la première série :
+
+| | Sans nouveaux essais espacés | Avec |
+|---|---|---|
+| Parcours complets | 6 sur 20 (30 %) | 17 sur 20 (85 %) |
+| Intervalle à 95 % | 15 à 52 % | 64 à 95 % |
+| Mot, médiane | 1,82 s | 1,88 s |
+| Mot, pire cas | 3,21 s | 8,03 s |
+| Parcours complet, médiane | 7,47 s | 8,83 s |
+| Parcours complet, pire cas | 8,83 s | 13,28 s |
+
+Le résultat est nettement meilleur, mais les deux séries n'ont pas eu lieu au même moment : une partie du gain peut venir d'un service moins chargé. Le prix à payer est une attente plus longue quand il faut réessayer.
+
+**Ça ne suffit pas.** 3 photos sur 20 échouent encore après trois tentatives, au bout d'environ 7 s. Insister davantage ferait surtout attendre plus. Selon la page des tarifs de Google, Gemma 4 n'a pas d'offre payante : payer ne réglerait pas ces pannes. La piste suivante est un modèle de secours.
 
 ### 6. La mise à jour de Next.js
 
@@ -80,10 +93,10 @@ D'autres alertes restent, certaines de gravité élevée, dans des composants in
 
 ## Ce qui reste à faire
 
-- [ ] Relancer la mesure avec les nouveaux essais, à une autre heure aussi
+- [ ] Comparer deux modèles de secours, puis en choisir un
+- [ ] Refaire les mesures à une autre heure, en journée
 - [ ] Photographier les 50 objets et mesurer l'exactitude
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache
-- [ ] Comparer Gemma à un ou deux autres modèles
 - [ ] Prévenir que les photos partent chez Google
 - [ ] Essai avec 3 à 5 adultes
 

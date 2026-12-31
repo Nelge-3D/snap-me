@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-31T00:17:01.009Z",
+  "version": "b150b00",
+  "modele": "gemma-4-26b-a4b-it",
+  "mode": "vitesse",
+  "lot": "rodage",
+  "nouveauxEssais": true,
+  "resume": {
+    "essais": 20,
+    "echecsMot": 3,
+    "echecsPhrases": 0,
+    "reductionMs": {
+      "n": 17,
+      "mediane": 47.641399999993155,
+      "min": 36.291499999992084,
+      "pire": 57.73429999999644
+    },
+    "motPremierCaractereMs": {
+      "n": 0,
+      "mediane": null,
+      "min": null,
+      "pire": null
+    },
+    "motCompletMs": {
+      "n": 17,
+      "mediane": 1875.0571000000054,
+      "min": 1656.0197000000044,
+      "pire": 8028.598800000007
+    },
+    "phrasesPremierCaractereMs": {
+      "n": 0,
+      "mediane": null,
+      "min": null,
+      "pire": null
+    },
+    "phrasesCompletesMs": {
+      "n": 17,
+      "mediane": 5340.687100000001,
+      "min": 4991.041400000009,
+      "pire": 10720.902600000001
+    },
+    "toutMs": {
+      "n": 17,
+      "mediane": 8825.574200000003,
+      "min": 7019.872999999992,
+      "pire": 13275.416600000026
+    },
+    "octetsAvant": {
+      "n": 17,
+      "mediane": 2490895,
+      "min": 1636732,
+      "pire": 2836415
+    },
+    "octetsApres": {
+      "n": 17,
+      "mediane": 17422,
+      "min": 12849,
+      "pire": 27666
+    }
+  },
+  "essaisDetail": [
+    {
+      "essai": 1,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 45.90100000000001,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 2539.2239,
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 6949.516399999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 2,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 51.69620000000032,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": null,
+        "totalMs": 1816.0241999999998,
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5340.687100000001,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 3,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 44.3112000000001,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 2019.6394,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5266.5311,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 4,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 58.63609999999608,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "erreur": "HTTP 503",
+        "echecApresMs": 7500.159800000001
+      },
+      "phrases": null
+    },
+    {
+      "essai": 5,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 47.15819999999803,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 1875.0571000000054,
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5436.431900000003,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 6,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 57.73429999999644,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 3776.798499999997,
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 4991.041400000009,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 7,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 53.61389999999665,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "premierMs": null,
+        "totalMs": 1771.743800000011,
+        "reponse": "fridge",
+        "objectFr": "frigo",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5384.01909999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 8,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 40.002599999992526,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 1656.0197000000044,
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5351.6282000000065,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 9,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 52.98720000000321,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": null,
+        "totalMs": 7610.051999999996,
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5152.609700000001,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 10,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 43.76799999999639,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 3721.683499999999,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5281.566600000006,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 11,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 53.797200000000885,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "erreur": "HTTP 503",
+        "echecApresMs": 6755.862999999998
+      },
+      "phrases": null
+    },
+    {
+      "essai": 12,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 50.9822999999742,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 1803.5359000000171,
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5288.849300000002,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 13,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 52.649299999990035,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 1790.8933000000252,
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5677.57249999998,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 14,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 46.52590000000782,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "premierMs": null,
+        "totalMs": 1729.0057999999844,
+        "reponse": "fridge",
+        "objectFr": "frigo",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 7115.653500000015,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 15,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 42.46360000001732,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 1724.7934999999998,
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 10720.902600000001,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 16,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 43.51860000001034,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "erreur": "HTTP 503",
+        "echecApresMs": 7011.496600000013
+      },
+      "phrases": null
+    },
+    {
+      "essai": 17,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 49.82459999999264,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 1730.2749999999942,
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5239.7734000000055,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 18,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 50.16870000000927,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": null,
+        "totalMs": 3717.9784999999974,
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 7095.385999999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 19,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 36.291499999992084,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 3774.827100000024,
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5340.500599999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 20,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 47.641399999993155,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 8028.598800000007,
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "premierMs": null,
+        "totalMs": 5199.176400000026,
+        "phrases": 3,
+        "exercices": 2
+      }
+    }
+  ]
+}
