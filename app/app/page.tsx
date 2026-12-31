@@ -406,7 +406,7 @@ export default function Home() {
         <Xp xp={xp} />
       </header>
 
-      <div className="relative bg-accent-soft px-5 lg:rounded-3xl lg:px-10">
+      <div className="relative overflow-x-clip bg-accent-soft px-5 lg:rounded-3xl lg:px-10">
         <svg viewBox="0 0 390 180" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-background lg:hidden" fill="currentColor" aria-hidden="true">
           <path d="M0 0h390v14C340 30 300 2 240 10S120 34 0 8Z" />
           <path d="M0 180h390v-10c-70 14-120-10-200-2S60 182 0 164Z" />
