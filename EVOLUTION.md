@@ -169,9 +169,33 @@ Prix calculé avec les jetons mesurés (1 441 + 198 en entrée, 27 + 209 en sort
 
 Au passage, les messages d'erreur de l'API sont maintenant en français.
 
+### 13. L'application mesurée avec le modèle de secours
+
+Mesure du 31 décembre 2026 vers 12 h, sur le PC de l'auteur, avec les 7 photos de rodage et 20 essais (`npm run mesure:app`).
+
+| | Gemma seul, sans nouvel essai | Application avec secours |
+|---|---|---|
+| Parcours complets | 6 sur 20 | 20 sur 20 |
+| Mot affiché, médiane / pire cas | 1,82 / 3,21 s | 2,00 / 7,17 s |
+| Tout, médiane / pire cas | 7,47 / 8,83 s | 8,08 / 15,48 s |
+| Mots justes | 13 sur 13 | 20 sur 20 |
+
+Le secours a répondu 11 fois sur 40 (6 mots, 5 séries de phrases).
+
+**Ce que ça montre.** L'application ne s'est plus arrêtée pendant cette série. La lenteur vient surtout des phrases écrites par Gemma.
+
+**Limites.** Les deux séries n'ont pas eu lieu à la même heure. Vingt essais sans échec ne prouvent pas zéro panne : le vrai taux de réussite se situe entre 84 et 100 % (intervalle de Wilson à 95 %). Ce sont 7 photos répétées et des objets faciles : l'exactitude reste à mesurer sur 50 objets. Le passage par Vercel et le téléphone ne sont pas compris.
+
+### 14. Moins d'orange
+
+**Pourquoi.** L'auteur trouvait l'écran trop orange. Snappy et le bouton principal ne ressortaient plus.
+
+**Comment.** L'orange est réservé à Snappy, aux boutons principaux et à quelques petits signes (logo, cœur des favoris). Un bleu-vert foncé (#0F4C5C) sert aux liens, aux icônes, aux choix actifs et aux barres. Les cartes passent en crème neutre.
+
+**Lisibilité.** Le blanc sur orange n'avait qu'un contraste de 2,8, sous le minimum de 4,5 recommandé. Le texte des boutons est maintenant à l'encre foncée : 6,0. ChatGPT, consulté par l'auteur, avait signalé ce défaut.
+
 ## Ce qui reste à faire
 
-- [ ] Mesurer l'application avec le modèle de secours
 - [ ] Refaire les mesures à une autre heure, en journée
 - [ ] Photographier les 50 objets et mesurer l'exactitude
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache

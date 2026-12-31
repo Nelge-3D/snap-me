@@ -8,7 +8,7 @@ import { getSnapsServerSnapshot, getSnapsSnapshot, subscribeProgress } from "@/l
 
 const PAR_SERIE = 5;
 const BOUTON =
-  "flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent px-6 text-lg font-bold text-accent-foreground shadow-lg shadow-accent/25 transition hover:brightness-105 active:scale-[0.98]";
+  "flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent px-6 text-lg font-bold text-accent-foreground shadow-md shadow-accent/20 transition hover:brightness-105 active:scale-[0.98]";
 
 export default function Reviser() {
   const snaps = useSyncExternalStore(subscribeProgress, getSnapsSnapshot, getSnapsServerSnapshot);

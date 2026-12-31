@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf9fc;
+  --background: #fdfcfa;
   --foreground: #201927;
   --card: #ffffff;
-  --surface: #f5f1f4;
-  --surface-border: #ebe3e6;
-  --track: #e6dedf;
+  --surface: #f6f2ea;
+  --surface-border: #e6dfd3;
+  --track: #e2dccf;
+  /* Orange : Snappy et les boutons principaux, rien d'autre. */
   --accent: #ff6b35;
-  /* Même corail, plus foncé : pour les petits textes, lisibles en plein soleil. */
-  --accent-text: #c2410c;
-  --accent-soft: #fff1ec;
-  --accent-soft-strong: #ffe3d9;
-  --accent-foreground: #ffffff;
+  /* Encre sur orange : contraste de 6, contre 2,8 pour du blanc. */
+  --accent-foreground: #201927;
+  /* Couleur secondaire : liens, icônes, choix actifs, barres de progression. */
+  --second: #0f4c5c;
+  --second-soft: #e0edef;
+  --second-foreground: #ffffff;
+  /* Cartes neutres. */
+  --creme: #f7f1e8;
   --muted: #6b6275;
 }
 
@@ -21,13 +25,14 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-track: var(--track);
-  --color-accent-text: var(--accent-text);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-soft-strong: var(--accent-soft-strong);
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-second: var(--second);
+  --color-second-soft: var(--second-soft);
+  --color-second-foreground: var(--second-foreground);
+  --color-creme: var(--creme);
   --color-muted: var(--muted);
   --font-sans: var(--font-body);
 }

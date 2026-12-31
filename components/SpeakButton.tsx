@@ -41,14 +41,14 @@ export function SpeakButton({ text, texteVisible = false }: { text: string; text
             ? `${LABELS.loading}, ${state.progress}%`
             : LABELS[state.phase]
       }
-      className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-full text-accent-text transition active:scale-95 ${
-        texteVisible ? "bg-accent-soft-strong px-5 font-bold" : "w-11 bg-card shadow-sm ring-1 ring-surface-border"
+      className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-full text-second transition active:scale-95 ${
+        texteVisible ? "bg-second-soft px-5 font-bold" : "w-11 bg-card shadow-sm ring-1 ring-surface-border"
       }`}
     >
       {state.phase === "loading" && state.progress !== undefined ? (
         <span className="text-xs font-bold">{state.progress}%</span>
       ) : busy ? (
-        <span className="h-5 w-5 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-second/30 border-t-second" />
       ) : (
         <Icone nom="son" className={`h-5 w-5 ${state.phase === "playing" ? "animate-pulse" : ""}`} />
       )}

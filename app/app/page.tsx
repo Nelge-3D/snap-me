@@ -55,7 +55,7 @@ const THINKING_MESSAGES = [
 const NOM_TEMPS: Record<Level, string> = { present: "présent", past: "passé", future: "futur" };
 
 const BOUTON_PRINCIPAL =
-  "flex min-h-15 w-full items-center justify-center gap-3 rounded-2xl bg-accent px-6 text-xl font-bold text-accent-foreground shadow-lg shadow-accent/25 transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+  "flex min-h-15 w-full items-center justify-center gap-3 rounded-2xl bg-accent px-6 text-xl font-bold text-accent-foreground shadow-md shadow-accent/20 transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 export default function Home() {
   const [status, setStatus] = useState<Status>("idle");
@@ -329,7 +329,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => preview && fetchDetails(identified, preview, tourRef.current)}
-                  className="mt-1 min-h-11 font-bold text-accent-text"
+                  className="mt-1 min-h-11 font-bold text-second"
                 >
                   Réessayer
                 </button>
@@ -383,7 +383,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-accent font-bold text-accent-text transition hover:bg-accent-soft active:scale-[0.98]"
+              className="flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-second font-bold text-second transition hover:bg-creme active:scale-[0.98]"
             >
               <Icone nom="camera" />
               Reprendre une photo
@@ -406,7 +406,7 @@ export default function Home() {
         <Xp xp={xp} />
       </header>
 
-      <div className="relative overflow-x-clip bg-accent-soft px-5 lg:rounded-3xl lg:px-10">
+      <div className="relative overflow-x-clip bg-second-soft px-5 lg:rounded-3xl lg:px-10">
         <svg viewBox="0 0 390 180" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-background lg:hidden" fill="currentColor" aria-hidden="true">
           <path d="M0 0h390v14C340 30 300 2 240 10S120 34 0 8Z" />
           <path d="M0 180h390v-10c-70 14-120-10-200-2S60 182 0 164Z" />
@@ -439,8 +439,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl bg-accent-soft p-4">
-            <Icone nom="cible" className="h-8 w-8 text-accent" />
+          <div className="flex items-center gap-4 rounded-2xl bg-creme p-4">
+            <Icone nom="cible" className="h-8 w-8 text-second" />
             <div className="flex-1">
               <p className="flex justify-between font-semibold">
                 <span>{remainingSnaps > 0 ? "Photos du jour" : "Quota atteint, à demain\u00A0!"}</span>
@@ -492,9 +492,9 @@ function Xp({ xp }: { xp: number }) {
       initial={{ scale: 1.2 }}
       animate={{ scale: 1 }}
       transition={{ type: "spring", stiffness: 500, damping: 15 }}
-      className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft-strong px-4 py-2 font-bold"
+      className="inline-flex items-center gap-1.5 rounded-full bg-second-soft px-4 py-2 font-bold lg:bg-card"
     >
-      <Icone nom="eclair" plein className="h-5 w-5 text-accent" />
+      <Icone nom="eclair" plein className="h-5 w-5 text-second" />
       {xp} XP
     </motion.span>
   );
@@ -504,7 +504,7 @@ function TitreSection({ id, titre, href }: { id: string; titre: string; href: st
   return (
     <div className="mb-2 flex items-center justify-between">
       <h2 id={id} className="text-xl font-extrabold tracking-tight">{titre}</h2>
-      <Link href={href} className="flex min-h-11 items-center gap-1 font-semibold text-accent-text">
+      <Link href={href} className="flex min-h-11 items-center gap-1 font-semibold text-second">
         Voir tout
         <span className="sr-only"> : {titre}</span>
         <Icone nom="suite" className="h-4 w-4" />

@@ -44,7 +44,7 @@ export default function Progres() {
       <dl className="mt-5 grid grid-cols-3 gap-2.5">
         {chiffres.map((c) => (
           <div key={c.nom} className="flex flex-col rounded-2xl bg-surface p-4">
-            <Icone nom={c.icone} plein className="h-6 w-6 text-accent" />
+            <Icone nom={c.icone} plein className="h-6 w-6 text-second" />
             <dd className="order-1 mt-2 text-3xl font-extrabold">{c.valeur}</dd>
             <dt className="order-2 text-sm text-muted">{c.nom}</dt>
           </div>

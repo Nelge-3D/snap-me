@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-31T11:03:43.574Z",
+  "version": "0c3b1d9-dirty",
+  "modele": "gemma-4-26b-a4b-it",
+  "mode": "vitesse",
+  "lot": "rodage",
+  "nouveauxEssais": true,
+  "resume": {
+    "essais": 20,
+    "echecsMot": 0,
+    "secoursMot": 6,
+    "secoursPhrases": 5,
+    "echecsPhrases": 0,
+    "reductionMs": {
+      "n": 20,
+      "mediane": 49.690450000001874,
+      "min": 35.265700000018114,
+      "pire": 59.85160000000906
+    },
+    "motPremierCaractereMs": {
+      "n": 0,
+      "mediane": null,
+      "min": null,
+      "pire": null
+    },
+    "motCompletMs": {
+      "n": 20,
+      "mediane": 2003.8029000000097,
+      "min": 1719.0713000000105,
+      "pire": 7167.995800000001
+    },
+    "phrasesPremierCaractereMs": {
+      "n": 0,
+      "mediane": null,
+      "min": null,
+      "pire": null
+    },
+    "phrasesCompletesMs": {
+      "n": 20,
+      "mediane": 5588.593699999998,
+      "min": 1079.2828000000009,
+      "pire": 11051.260999999999
+    },
+    "toutMs": {
+      "n": 20,
+      "mediane": 8080.23425000001,
+      "min": 2907.8871,
+      "pire": 15483.874099999986
+    },
+    "octetsAvant": {
+      "n": 20,
+      "mediane": 2490895,
+      "min": 1636732,
+      "pire": 2836415
+    },
+    "octetsApres": {
+      "n": 20,
+      "mediane": 20551,
+      "min": 12849,
+      "pire": 27666
+    }
+  },
+  "essaisDetail": [
+    {
+      "essai": 1,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 39.64070000000001,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 7167.995800000001,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemini-3.1-flash-lite",
+        "premierMs": null,
+        "totalMs": 1156.159999999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 2,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 46.1885999999995,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": null,
+        "totalMs": 2262.4189000000006,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5271.6039,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 3,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 45.87609999999768,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 5311.893400000001,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5885.926399999997,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 4,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 50.15649999999732,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": null,
+        "totalMs": 1778.4478000000017,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemini-3.1-flash-lite",
+        "premierMs": null,
+        "totalMs": 1079.2828000000009,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 5,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 39.7361000000019,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 1806.3633000000045,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 9151.701099999998,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 6,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 53.222799999995914,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 6700.262699999999,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5001.468999999997,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 7,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 59.85160000000906,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "premierMs": null,
+        "totalMs": 2297.205999999991,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "fridge",
+        "objectFr": "réfrigérateur",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 7931.117299999998,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 8,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 56.43340000000899,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 2186.1811000000016,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemini-3.1-flash-lite",
+        "premierMs": null,
+        "totalMs": 1453.1306999999942,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 9,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 56.93439999999828,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": null,
+        "totalMs": 1848.471399999995,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 11051.260999999999,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 10,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 50.94460000000254,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 1888.0210999999981,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5302.2525999999925,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 11,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 49.224400000006426,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": null,
+        "totalMs": 2025.801800000001,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5721.645800000013,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 12,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 35.265700000018114,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 4455.030300000013,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemini-3.1-flash-lite",
+        "premierMs": null,
+        "totalMs": 1374.9475000000093,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 13,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 52.845999999990454,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 2004.1266000000178,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 8364.121000000014,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 14,
+      "mot": {
+        "photo": "382832.jpg",
+        "attendu": "fridge",
+        "reductionMs": 59.13320000001113,
+        "octetsAvant": 2836415,
+        "octetsApres": 20694,
+        "premierMs": null,
+        "totalMs": 2003.4792000000016,
+        "modele": "gemini-3.1-flash-lite",
+        "reponse": "fridge",
+        "objectFr": "réfrigérateur",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5541.864200000011,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 15,
+      "mot": {
+        "photo": "382826.jpg",
+        "attendu": "cup",
+        "reductionMs": 39.812100000010105,
+        "octetsAvant": 2113294,
+        "octetsApres": 12849,
+        "premierMs": null,
+        "totalMs": 1719.0713000000105,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "cup",
+        "objectFr": "tasse",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 8403.873800000001,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 16,
+      "mot": {
+        "photo": "382827.jpg",
+        "attendu": "chair",
+        "reductionMs": 44.828999999997905,
+        "octetsAvant": 2490895,
+        "octetsApres": 22857,
+        "premierMs": null,
+        "totalMs": 5169.576399999991,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "chair",
+        "objectFr": "chaise",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 10269.468699999998,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 17,
+      "mot": {
+        "photo": "382828.jpg",
+        "attendu": "television",
+        "reductionMs": 53.67949999999837,
+        "octetsAvant": 2549098,
+        "octetsApres": 20551,
+        "premierMs": null,
+        "totalMs": 1877.44200000001,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "television",
+        "objectFr": "télévision",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 7575.8833999999915,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 18,
+      "mot": {
+        "photo": "382829.jpg",
+        "attendu": "sofa",
+        "reductionMs": 38.48680000001332,
+        "octetsAvant": 2239610,
+        "octetsApres": 27666,
+        "premierMs": null,
+        "totalMs": 1867.9396000000124,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "sofa",
+        "objectFr": "canapé",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemini-3.1-flash-lite",
+        "premierMs": null,
+        "totalMs": 1102.8847000000242,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 19,
+      "mot": {
+        "photo": "382830.jpg",
+        "attendu": "clock",
+        "reductionMs": 38.96940000000177,
+        "octetsAvant": 1636732,
+        "octetsApres": 17422,
+        "premierMs": null,
+        "totalMs": 1829.9476999999897,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "clock",
+        "objectFr": "horloge",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 5635.323199999984,
+        "phrases": 3,
+        "exercices": 2
+      }
+    },
+    {
+      "essai": 20,
+      "mot": {
+        "photo": "382831.jpg",
+        "attendu": "door",
+        "reductionMs": 55.89389999999548,
+        "octetsAvant": 2571416,
+        "octetsApres": 14021,
+        "premierMs": null,
+        "totalMs": 1755.647800000006,
+        "modele": "gemma-4-26b-a4b-it",
+        "reponse": "door",
+        "objectFr": "porte",
+        "correct": true
+      },
+      "phrases": {
+        "modele": "gemma-4-26b-a4b-it",
+        "premierMs": null,
+        "totalMs": 4953.6091000000015,
+        "phrases": 3,
+        "exercices": 2
+      }
+    }
+  ]
+}

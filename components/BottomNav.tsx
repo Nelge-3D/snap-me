@@ -27,7 +27,7 @@ export function BottomNav() {
         onClick={href === "/app" ? demanderAccueil : undefined}
         aria-current={actif ? "page" : undefined}
         className={`flex min-h-12 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-xs transition-colors lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-base ${
-          actif ? "font-bold text-accent-text lg:bg-accent-soft" : "font-medium text-foreground hover:text-accent-text"
+          actif ? "font-bold text-second lg:bg-second-soft" : "font-medium text-foreground hover:text-second"
         }`}
       >
         <Icone nom={icone} plein={actif && icone !== "progres"} />
@@ -46,7 +46,7 @@ export function BottomNav() {
       </Link>
       <div className="mx-auto flex w-full max-w-md items-center px-2 py-2 lg:max-w-none lg:flex-col lg:items-stretch lg:gap-2 lg:p-0">
         {ONGLETS.slice(0, 2).map(onglet)}
-        <label className="group relative mx-1 flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30 transition active:scale-95 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground lg:order-first lg:mx-0 lg:mb-4 lg:w-full lg:rounded-2xl">
+        <label className="group relative mx-1 flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full bg-accent text-accent-foreground shadow-md shadow-accent/20 transition active:scale-95 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground lg:order-first lg:mx-0 lg:mb-4 lg:w-full lg:rounded-2xl">
           <Icone nom="camera" className="h-7 w-7" />
           <span className="sr-only lg:not-sr-only lg:whitespace-nowrap lg:text-[0.95rem] lg:font-bold">Prendre une photo</span>
           <input

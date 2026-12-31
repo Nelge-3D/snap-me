@@ -90,7 +90,7 @@ export function Onboarding() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.15 + i * 0.1 }}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-creme text-second">
                     <Icone nom={step.icon} />
                   </span>
                   <p>{step.text}</p>

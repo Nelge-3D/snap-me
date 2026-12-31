@@ -27,10 +27,10 @@ export function LevelSelector({ current, xp }: { current: Level; xp: number }) {
             aria-pressed={choisi}
             onClick={() => setLevel(value)}
             className={`flex flex-col items-start rounded-2xl border-2 p-3 text-left transition active:scale-[0.98] ${
-              choisi ? "border-accent bg-accent-soft-strong" : "border-transparent bg-accent-soft enabled:hover:border-accent/40"
+              choisi ? "border-second bg-second-soft" : "border-transparent bg-creme enabled:hover:border-second/40"
             }`}
           >
-            <Icone nom={ouvert ? icone : "cadenas"} className={`h-6 w-6 ${ouvert ? "text-accent" : "text-muted"}`} />
+            <Icone nom={ouvert ? icone : "cadenas"} className={`h-6 w-6 ${ouvert ? "text-second" : "text-muted"}`} />
             <span className="mt-1.5 text-sm font-bold sm:text-base">{label}</span>
             <span className="text-xs text-muted">{choisi ? "Choisi" : ouvert ? "Débloqué" : `${xp}/${seuil} XP`}</span>
             <Barre valeur={ouvert ? 1 : xp} max={ouvert ? 1 : seuil} nom={`${label} : progression`} className="mt-2 !h-1.5 w-full" />

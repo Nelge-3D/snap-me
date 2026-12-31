@@ -9,7 +9,7 @@ export function Barre({ valeur, max, nom, className = "" }: { valeur: number; ma
       aria-valuenow={Math.min(valeur, max)}
       className={`h-2.5 overflow-hidden rounded-full bg-track ${className}`}
     >
-      <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${part * 100}%` }} />
+      <div className="h-full rounded-full bg-second transition-[width] duration-500" style={{ width: `${part * 100}%` }} />
     </div>
   );
 }

@@ -91,7 +91,7 @@ export function SnappyMessage({
   className?: string;
 }) {
   return (
-    <div role="status" className={`flex items-center gap-5 rounded-3xl bg-accent-soft p-4 pl-5 ${className}`}>
+    <div role="status" className={`flex items-center gap-5 rounded-3xl bg-creme p-4 pl-5 ${className}`}>
       <SnappyMascot mood={mood} size={size} />
       <div className="min-w-0 flex-1">
         <p className="font-bold">{titre}</p>

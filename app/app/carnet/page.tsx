@@ -97,8 +97,8 @@ export default function Carnet() {
         <h1 className="pb-5 text-3xl font-extrabold tracking-tight">Carnet</h1>
         <SnappyMascot size={84} eclats className="relative z-10 -mb-1 mr-5" />
       </header>
-      <div className="flex items-center gap-4 rounded-2xl bg-accent-soft p-4">
-        <Icone nom="progres" className="h-7 w-7 text-accent" />
+      <div className="flex items-center gap-4 rounded-2xl bg-creme p-4">
+        <Icone nom="progres" className="h-7 w-7 text-second" />
         <div className="flex-1">
           <p className="flex justify-between text-sm font-semibold">
             Ma progression du carnet
@@ -112,14 +112,14 @@ export default function Carnet() {
 
       {snaps.length === 0 ? (
         <SnappyMessage mood="neutral" titre="Ton carnet est vide pour l'instant" className="mt-6">
-          <Link href="/app" className="flex min-h-11 items-center font-bold text-accent-text">
+          <Link href="/app" className="flex min-h-11 items-center font-bold text-second">
             Prendre ta première photo
           </Link>
         </SnappyMessage>
       ) : (
         <>
           <div className="mt-5 flex gap-2">
-            <label className="flex min-h-13 flex-1 items-center gap-3 rounded-2xl bg-surface px-4 ring-1 ring-surface-border focus-within:ring-2 focus-within:ring-accent">
+            <label className="flex min-h-13 flex-1 items-center gap-3 rounded-2xl bg-surface px-4 ring-1 ring-surface-border focus-within:ring-2 focus-within:ring-second">
               <Icone nom="recherche" className="h-6 w-6 text-muted" />
               <span className="sr-only">Rechercher un mot</span>
               <input
@@ -135,7 +135,7 @@ export default function Carnet() {
               aria-pressed={favorisSeuls}
               aria-label="Afficher seulement les favoris"
               onClick={() => setFavorisSeuls((v) => !v)}
-              className={`flex w-13 items-center justify-center rounded-2xl ring-1 transition ${favorisSeuls ? "bg-accent text-accent-foreground ring-accent" : "bg-surface text-muted ring-surface-border"}`}
+              className={`flex w-13 items-center justify-center rounded-2xl ring-1 transition ${favorisSeuls ? "bg-second text-second-foreground ring-second" : "bg-surface text-muted ring-surface-border"}`}
             >
               <Icone nom="carnet" plein={favorisSeuls} />
             </button>
@@ -160,7 +160,7 @@ export default function Carnet() {
                     aria-label={`${snap.favori ? "Retirer" : "Mettre"} ${snap.objectEn} ${snap.favori ? "des" : "en"} favoris`}
                     className="absolute right-0 top-0 flex h-12 w-12 items-center justify-center"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-accent">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-card text-second">
                       <Icone nom="carnet" plein={snap.favori} className="h-5 w-5" />
                     </span>
                   </button>

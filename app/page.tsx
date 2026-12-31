@@ -106,9 +106,9 @@ const FAQ = [
 ];
 
 const BUTTON_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30 transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-md shadow-accent/20 transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-second";
 const BUTTON_SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent-text transition hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-second px-6 py-3 text-sm font-semibold text-second transition hover:bg-second-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-second";
 
 export default function LandingPage() {
   return (
@@ -138,24 +138,16 @@ export default function LandingPage() {
       </header>
 
       <main>
-        <section className="relative bg-gradient-to-b from-orange-50 via-background to-background">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl"
-          />
+        <section className="relative">
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.25fr_1fr] lg:pt-20">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
-                <Sparkle className="h-3 w-3 text-amber-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-second/20 bg-second-soft px-3 py-1 text-xs font-medium text-second">
+                <Sparkle className="h-3 w-3 text-second" />
                 Bientôt disponible
               </span>
               <h1 className="mt-5 text-[clamp(2rem,4.3vw,3.2rem)] font-bold leading-[1.05]">
                 <span className="block">Apprends l&apos;anglais</span>
-                <span className="block text-balance text-accent lg:whitespace-nowrap">
+                <span className="block text-balance text-second lg:whitespace-nowrap">
                   avec ce que tu vois.
                 </span>
               </h1>
@@ -176,7 +168,7 @@ export default function LandingPage() {
                 {["Simple et ludique", "Basé sur la vie réelle", "Sans compte"].map(
                   (item) => (
                     <li key={item} className="flex items-center gap-1.5">
-                      <span aria-hidden="true" className="text-accent">
+                      <span aria-hidden="true" className="text-second">
                         ✓
                       </span>
                       {item}
@@ -205,7 +197,7 @@ export default function LandingPage() {
                 key={feature.title}
                 className="rounded-3xl border border-surface-border bg-white/70 p-6 shadow-sm"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft-strong text-accent">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-second-soft text-second">
                   <Icone nom={feature.icon} className="h-7 w-7" />
                 </span>
                 <h2 className="mt-4 text-lg font-bold">{feature.title}</h2>
@@ -220,7 +212,7 @@ export default function LandingPage() {
           className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16"
         >
           <div className="rounded-[2rem] bg-surface px-6 py-12 sm:px-10">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent-text">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-second">
               Comment ça marche ?
             </p>
             <h2 className="mt-2 text-center text-3xl font-bold tracking-tight">
@@ -229,7 +221,7 @@ export default function LandingPage() {
             <ol className="mt-10 grid gap-8 md:grid-cols-3">
               {STEPS.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-second text-sm font-bold text-second-foreground">
                     {index + 1}
                   </span>
                   <div>
@@ -246,7 +238,7 @@ export default function LandingPage() {
           id="techno"
           className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16"
         >
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent-text">
+          <p className="text-center text-xs font-semibold uppercase tracking-widest text-second">
             Comment c&apos;est fait
           </p>
           <h2 className="mt-2 text-center text-3xl font-bold tracking-tight">
@@ -262,11 +254,11 @@ export default function LandingPage() {
                 key={item.name}
                 className="rounded-3xl border border-surface-border bg-white/70 p-6 shadow-sm"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft-strong text-accent">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-second-soft text-second">
                   <Icone nom={item.icon} />
                 </span>
                 <h3 className="mt-4 text-lg font-bold">{item.name}</h3>
-                <p className="text-xs font-semibold text-accent-text">{item.tag}</p>
+                <p className="text-xs font-semibold text-second">{item.tag}</p>
                 <p className="mt-2 text-sm text-muted">{item.text}</p>
               </article>
             ))}
@@ -277,23 +269,23 @@ export default function LandingPage() {
           id="demo"
           className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16"
         >
-          <div className="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-amber-50 to-orange-100 px-6 py-12 sm:px-10 md:grid-cols-2">
+          <div className="grid items-center gap-8 rounded-[2rem] bg-second text-second-foreground px-6 py-12 sm:px-10 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent-text">
+              <p className="text-xs font-semibold uppercase tracking-widest text-second-foreground/80">
                 Démo
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 Découvre la démo de Snap Me
               </h2>
-              <p className="mt-3 text-muted">
+              <p className="mt-3 text-second-foreground/85">
                 Essaie avec un vrai objet autour de toi : photo, mot anglais,
                 prononciation et exercice, en moins d&apos;une minute.
               </p>
-              <Link href="/app" className={`${BUTTON_PRIMARY} mt-6`}>
+              <Link href="/app" className={`${BUTTON_PRIMARY} mt-6 shadow-none focus-visible:outline-white`}>
                 Voir la démo <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="rounded-3xl bg-white/80 p-6 shadow-sm">
+            <div className="rounded-3xl bg-card p-6 text-foreground shadow-sm">
               <p className="text-lg font-semibold leading-snug">
                 Pensé pour un apprentissage concret et quotidien : l&apos;anglais
                 utile, visuel et motivant.
@@ -305,7 +297,7 @@ export default function LandingPage() {
                   "Voix générée dans ton navigateur",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span aria-hidden="true" className="text-accent">
+                    <span aria-hidden="true" className="text-second">
                       ✓
                     </span>
                     {item}
@@ -330,7 +322,7 @@ export default function LandingPage() {
                   {item.q}
                   <span
                     aria-hidden="true"
-                    className="text-xl text-accent transition group-open:rotate-45"
+                    className="text-xl text-second transition group-open:rotate-45"
                   >
                     +
                   </span>
@@ -364,7 +356,7 @@ export default function LandingPage() {
         <p className="mt-1">
           <a
             href="https://github.com/Nelge-3D/snap-me"
-            className="font-medium text-accent-text hover:underline"
+            className="font-medium text-second hover:underline"
           >
             Code source sur GitHub
           </a>

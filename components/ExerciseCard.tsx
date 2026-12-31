@@ -34,12 +34,12 @@ export function ExerciseCard({
 
   return (
     <div className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-surface-border">
-      <p className="text-sm font-bold text-accent-text">
+      <p className="text-sm font-bold text-second">
         Exercice {numero}/{total}
       </p>
       <p className="mt-1.5 text-lg font-semibold">
         {before}
-        <span className="mx-0.5 inline-block min-w-14 border-b-2 border-accent text-center text-accent-text">
+        <span className="mx-0.5 inline-block min-w-14 border-b-2 border-second text-center text-second">
           {isAnswered ? exercise.answer : "\u00A0"}
         </span>
         {after}
@@ -53,7 +53,7 @@ export function ExerciseCard({
           const bonne = option === exercise.answer;
           const choisie = option === selected;
           const style = !isAnswered
-            ? "border-surface-border hover:border-accent"
+            ? "border-surface-border hover:border-second"
             : bonne
               ? "border-green-600 bg-green-50 font-bold text-green-800"
               : choisie
