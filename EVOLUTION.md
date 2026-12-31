@@ -72,6 +72,12 @@ Avant, l'application réessayait une seule fois, tout de suite, donc souvent pen
 
 **Pas encore mesuré sur le vrai Google.** `npm run mesure:app` dira si le taux de réussite s'améliore. Le défaut connu : en cas de panne, l'attente s'allonge de quelques secondes.
 
+### 6. La mise à jour de Next.js
+
+`npm audit` signalait des failles de gravité modérée dans Next.js 16.4.3. Passage à la version 16.5.3, qui les corrige. Vérifié : les 21 tests, la compilation, l'ouverture des pages et les deux routes contre un faux Google. Pas vérifié : l'application sur un vrai téléphone.
+
+D'autres alertes restent, certaines de gravité élevée, dans des composants installés avec la voix Kokoro (`sharp`, `tar`). `npm audit` ne propose pas de correctif pour `sharp`. Leur effet réel sur SnapMe n'a pas encore été étudié.
+
 ## Ce qui reste à faire
 
 - [ ] Relancer la mesure avec les nouveaux essais, à une autre heure aussi
@@ -79,7 +85,6 @@ Avant, l'application réessayait une seule fois, tout de suite, donc souvent pen
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache
 - [ ] Comparer Gemma à un ou deux autres modèles
 - [ ] Prévenir que les photos partent chez Google
-- [ ] Mettre à jour Next.js : la version 16.4.3 a des failles connues, de gravité modérée
 - [ ] Essai avec 3 à 5 adultes
 
 ## Qui a fait quoi
