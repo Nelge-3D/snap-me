@@ -3,6 +3,7 @@
 // prend le relais dès que son modèle de 92 Mo est chargé. Sur téléphone en
 // données mobiles, on ne le télécharge pas sans prévenir.
 
+import { pendantLaParole } from "./sons";
 import {
   generateKokoroAudioUrl,
   hasKokoroAudio,
@@ -132,10 +133,11 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
  *   arrière-plan quand la connexion s'y prête.
  * - Aucune voix de navigateur disponible : on attend Kokoro, avec progression.
  */
-export async function speak(
-  text: string,
-  onEvent?: (event: SpeakEvent) => void
-): Promise<void> {
+export function speak(text: string, onEvent?: (event: SpeakEvent) => void): Promise<void> {
+  return pendantLaParole(() => lire(text, onEvent));
+}
+
+async function lire(text: string, onEvent?: (event: SpeakEvent) => void): Promise<void> {
   const browserTts = hasBrowserTts();
   const kokoroReady = isKokoroLoaded() || hasKokoroAudio(text);
 

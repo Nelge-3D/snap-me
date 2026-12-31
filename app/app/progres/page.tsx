@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { Icone, type NomIcone } from "@/components/Icons";
 import { LevelSelector } from "@/components/LevelSelector";
 import { SnappyMessage } from "@/components/SnappyMascot";
+import { ReglageSons } from "@/components/Sons";
 import {
   getLevelServerSnapshot,
   getLevelSnapshot,
@@ -54,6 +55,9 @@ export default function Progres() {
       <h2 className="mb-1 mt-8 text-xl font-extrabold tracking-tight">Grammaire</h2>
       <p className="mb-3 text-sm text-muted">Choisis le temps de tes prochaines phrases.</p>
       <LevelSelector current={level} xp={xp} />
+
+      <h2 className="mb-3 mt-8 text-xl font-extrabold tracking-tight">Réglages</h2>
+      <ReglageSons />
 
       <p className="mt-8 text-sm text-muted">Ta progression est gardée dans ce navigateur, sur cet appareil.</p>
     </main>

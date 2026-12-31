@@ -16,6 +16,7 @@ import { SnappyMascot, SnappyMessage, prechargerSnappy } from "@/components/Snap
 import { SpeakButton } from "@/components/SpeakButton";
 import { Wordmark } from "@/components/Wordmark";
 import { definirRetourAccueil, ecouterPhotos } from "@/lib/photoEnAttente";
+import { jouerSon } from "@/lib/sons";
 import {
   DAILY_SNAP_QUOTA,
   addXp,
@@ -86,7 +87,10 @@ export default function Home() {
     if (!correct) return;
     const avant = getUnlockedLevels(xp).length;
     const ouverts = getUnlockedLevels(addXp(10).xp);
-    if (ouverts.length > avant) setDebloque(ouverts[ouverts.length - 1]);
+    if (ouverts.length > avant) {
+      setDebloque(ouverts[ouverts.length - 1]);
+      void jouerSon("debloque");
+    }
   }
 
   useEffect(() => prechargerSnappy("thinking"), []);
@@ -167,6 +171,7 @@ export default function Home() {
 
     setThinkingMessageIndex(0);
     setStatus("compressing");
+    void jouerSon("photo");
     // Pendant l'attente, on prépare la suite.
     prechargerSnappy("discovery", "celebrate", "encourage");
     occupeRef.current = true;
@@ -179,6 +184,7 @@ export default function Home() {
       setPreview(thumbnailDataUrl);
 
       setStatus("identifying");
+      void jouerSon("curiosite", { apres: true });
       const res = await fetch("/api/snap", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -196,8 +202,10 @@ export default function Home() {
       idData = await res.json();
       recordSnap();
       setIdentified(idData);
+      void jouerSon("trouve");
     } catch (err) {
       console.error(err);
+      void jouerSon("erreur");
       setError(err instanceof Error ? err.message : "Erreur inconnue");
       setStatus("error");
       return;
@@ -340,7 +348,10 @@ export default function Home() {
 
                 {details.exercises.length > 0 && (
                   <>
-                    <button type="button" onClick={() => exercicesRef.current?.scrollIntoView({ block: "start" })} className={BOUTON_PRINCIPAL}>
+                    <button type="button" onClick={() => {
+                        void jouerSon("tap");
+                        exercicesRef.current?.scrollIntoView({ block: "start" });
+                      }} className={BOUTON_PRINCIPAL}>
                       Pratiquer ce mot
                     </button>
                     <section ref={exercicesRef} aria-label="Exercices" className="flex scroll-mt-4 flex-col gap-4">

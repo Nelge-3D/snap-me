@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { ExerciseCard } from "@/components/ExerciseCard";
 import { SnappyMascot } from "@/components/SnappyMascot";
 import { tirerRevision, type Revision } from "@/lib/carnet";
+import { jouerSon } from "@/lib/sons";
 import { getSnapsServerSnapshot, getSnapsSnapshot, subscribeProgress } from "@/lib/storage";
 
 const PAR_SERIE = 5;
@@ -22,6 +23,7 @@ export default function Reviser() {
   const enCours = serie.length > 0 && !fini;
 
   function commencer() {
+    void jouerSon("tap");
     setSerie(tirerRevision(snaps, PAR_SERIE));
     setPosition(0);
     setJustes(0);

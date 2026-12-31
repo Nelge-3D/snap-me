@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icone, type NomIcone } from "@/components/Icons";
 import { Wordmark } from "@/components/Wordmark";
+import { couperSons } from "@/lib/sons";
 import { demanderAccueil, proposerPhoto } from "@/lib/photoEnAttente";
 
 const ONGLETS: { href: string; label: string; icone: NomIcone }[] = [
@@ -24,7 +25,10 @@ export function BottomNav() {
       <Link
         key={href}
         href={href}
-        onClick={href === "/app" ? demanderAccueil : undefined}
+        onClick={() => {
+          couperSons();
+          if (href === "/app") demanderAccueil();
+        }}
         aria-current={actif ? "page" : undefined}
         className={`flex min-h-12 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-xs transition-colors lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-base ${
           actif ? "font-bold text-second lg:bg-second-soft" : "font-medium text-foreground hover:text-second"

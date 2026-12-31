@@ -202,6 +202,16 @@ Le secours a répondu 11 fois sur 40 (6 mots, 5 séries de phrases).
 
 **Limite.** Une autre application s'appelle déjà SnapMe sur l'App Store (photos par IA). Le nom seul sera difficile à trouver.
 
+### 16. Les sons
+
+**Quoi.** Sept sons préparés par l'auteur avec ChatGPT, 73 Ko en tout : bouton important, photo prise, début de recherche, mot trouvé, bonne réponse, erreur douce, temps débloqué.
+
+**Règles.** Un seul son à la fois. Jamais pendant que la voix anglaise parle. Rien avant le premier geste, rien en boucle. Un son en retard de plus de 0,4 s est abandonné. Un réglage les coupe, dans Progrès.
+
+**Écarté.** Le son de sommeil : il ne contient qu'un clic d'environ 40 millièmes de seconde, qui n'évoque pas le sommeil.
+
+**À valider.** Le ressenti et le volume : Claude ne peut pas écouter, il a seulement vérifié que chaque son part au bon moment.
+
 ## Ce qui reste à faire
 
 - [ ] Refaire les mesures à une autre heure, en journée

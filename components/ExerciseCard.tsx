@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Icone } from "@/components/Icons";
 import { SnappyMessage } from "@/components/SnappyMascot";
+import { jouerSon } from "@/lib/sons";
 import type { Exercise } from "@/lib/types";
 
 export function ExerciseCard({
@@ -29,6 +30,7 @@ export function ExerciseCard({
   function handleSelect(option: string) {
     if (isAnswered) return;
     setSelected(option);
+    void jouerSon(option === exercise.answer ? "juste" : "erreur");
     onAnswer(option === exercise.answer);
   }
 

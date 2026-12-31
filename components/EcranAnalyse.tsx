@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icone } from "@/components/Icons";
 import { prechargerSnappy, SnappyMascot } from "@/components/SnappyMascot";
+import { jouerSon } from "@/lib/sons";
 import type { Snap } from "@/lib/types";
 import "./analyse.css";
 
@@ -52,7 +53,10 @@ export function EcranAnalyse({ photo, etape, message, snaps }: { photo: string |
         <button
           type="button"
           aria-label="Faire sauter Snappy"
-          onClick={() => setSaute(true)}
+          onClick={() => {
+            void jouerSon("tap");
+            setSaute(true);
+          }}
           className="absolute -bottom-9 right-4 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-second"
         >
           <SnappyMascot mood={saute ? "celebrate" : "thinking"} size={124} />

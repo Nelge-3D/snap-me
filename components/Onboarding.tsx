@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { jouerSon } from "@/lib/sons";
 import { Icone, type NomIcone } from "@/components/Icons";
 import { SnappyMascot } from "@/components/SnappyMascot";
 
@@ -101,7 +102,10 @@ export function Onboarding() {
             <button
               type="button"
               autoFocus
-              onClick={dismiss}
+              onClick={() => {
+                void jouerSon("tap");
+                dismiss();
+              }}
               className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-accent text-lg font-bold text-accent-foreground transition-transform active:scale-95"
             >
               C&apos;est parti !
