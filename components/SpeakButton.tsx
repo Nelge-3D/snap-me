@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icone } from "@/components/Icons";
 import { speak, type SpeakEvent } from "@/lib/speak";
 
 type State = { phase: "idle" | SpeakEvent["phase"]; progress?: number };
@@ -12,13 +13,7 @@ const LABELS: Record<State["phase"], string> = {
   playing: "Lecture en cours",
 };
 
-export function SpeakButton({
-  text,
-  size = "md",
-}: {
-  text: string;
-  size?: "sm" | "md";
-}) {
+export function SpeakButton({ text, texteVisible = false }: { text: string; texteVisible?: boolean }) {
   const [state, setState] = useState<State>({ phase: "idle" });
 
   async function handleClick() {
@@ -32,8 +27,6 @@ export function SpeakButton({
   }
 
   const busy = state.phase === "loading" || state.phase === "generating";
-  const dimension = size === "sm" ? "h-8 w-8 text-sm" : "h-11 w-11 text-lg";
-  const spinner = size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5";
 
   return (
     <button
@@ -48,19 +41,18 @@ export function SpeakButton({
             ? `${LABELS.loading}, ${state.progress}%`
             : LABELS[state.phase]
       }
-      className={`flex shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent transition-colors active:bg-accent/30 disabled:opacity-80 ${dimension}`}
+      className={`flex h-11 shrink-0 items-center justify-center gap-2 rounded-full text-accent-text transition active:scale-95 ${
+        texteVisible ? "bg-accent-soft-strong px-5 font-bold" : "w-11 bg-card shadow-sm ring-1 ring-surface-border"
+      }`}
     >
       {state.phase === "loading" && state.progress !== undefined ? (
-        <span className="text-[0.65em] font-medium">{state.progress}%</span>
+        <span className="text-xs font-bold">{state.progress}%</span>
       ) : busy ? (
-        <span
-          className={`animate-spin rounded-full border-2 border-accent/30 border-t-accent ${spinner}`}
-        />
-      ) : state.phase === "playing" ? (
-        <span className="h-3 w-3 animate-pulse rounded-full bg-accent" />
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
       ) : (
-        "🔊"
+        <Icone nom="son" className={`h-5 w-5 ${state.phase === "playing" ? "animate-pulse" : ""}`} />
       )}
+      {texteVisible && "Écouter"}
     </button>
   );
 }

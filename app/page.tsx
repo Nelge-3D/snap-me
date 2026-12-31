@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icone, type NomIcone } from "@/components/Icons";
+import { SnappyMascot } from "@/components/SnappyMascot";
 import { Sparkle } from "@/components/Sparkle";
 import { Wordmark } from "@/components/Wordmark";
-import { manrope } from "@/lib/landingFonts";
 import {
   ExercisePhone,
   HomePhone,
@@ -23,19 +24,19 @@ const NAV = [
   { href: "#faq", label: "FAQ" },
 ];
 
-const FEATURES = [
+const FEATURES: { icon: NomIcone; title: string; text: string }[] = [
   {
-    icon: "📸",
+    icon: "camera",
     title: "Prends des photos",
     text: "Photographie les objets qui t'entourent dans ta vie quotidienne.",
   },
   {
-    icon: "🔊",
+    icon: "son",
     title: "Écoute la prononciation",
     text: "Chaque mot vient avec son IPA et une voix qui le prononce, directement dans ton navigateur.",
   },
   {
-    icon: "📈",
+    icon: "progres",
     title: "Progresse en grammaire",
     text: "Gagne de l'XP et débloque peu à peu le passé puis le futur.",
   },
@@ -56,24 +57,24 @@ const STEPS = [
   },
 ];
 
-const TECH = [
+const TECH: { icon: NomIcone; name: string; tag: string; text: string }[] = [
   {
-    icon: "🧠",
+    icon: "eclair",
     name: "Gemma 4",
     tag: "Modèle ouvert de Google",
     text: "Il reconnaît l'objet sur ta photo, puis écrit le mot, les phrases d'exemple et les exercices à trous.",
   },
   {
-    icon: "🔊",
+    icon: "son",
     name: "Kokoro-82M",
     tag: "Voix 100 % dans ton navigateur",
     text: "La prononciation est générée sur ton appareil par un petit modèle de synthèse vocale : rien à envoyer, rien à installer.",
   },
   {
-    icon: "📱",
+    icon: "carnet",
     name: "Ton appareil",
     tag: "Sans compte, sans base de données",
-    text: "Ton carnet et ton XP restent dans ton navigateur. La photo est réduite sur ton appareil et n'est pas conservée par Snap Me.",
+    text: "Ton carnet et ton XP restent dans ton navigateur. La photo est réduite sur ton appareil, envoyée à Google pour être reconnue, et Snap Me n'en garde pas de copie sur un serveur.",
   },
 ];
 
@@ -81,6 +82,10 @@ const FAQ = [
   {
     q: "Faut-il créer un compte ?",
     a: "Non. Snap Me n'a pas de compte ni de base de données : ton carnet est gardé sur ton appareil, dans ton navigateur.",
+  },
+  {
+    q: "Que devient ma photo ?",
+    a: "Elle est réduite sur ton appareil, puis envoyée à Google, où le modèle Gemma 4 reconnaît l'objet. Avec l'offre gratuite utilisée ici, Google peut s'en servir pour améliorer ses produits. Ne photographie donc ni visages ni papiers personnels.",
   },
   {
     q: "Quelle technologie est derrière ?",
@@ -103,12 +108,12 @@ const FAQ = [
 const BUTTON_PRIMARY =
   "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30 transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const BUTTON_SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent transition hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-accent px-6 py-3 text-sm font-semibold text-accent-text transition hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function LandingPage() {
   return (
     <div
-      className={`landing ${manrope.variable} flex-1 overflow-x-clip`}
+      className="landing flex-1 overflow-x-clip"
     >
       <header className="sticky top-0 z-30 border-b border-surface-border/70 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
@@ -185,6 +190,7 @@ export default function LandingPage() {
               <HomePhone className="absolute -left-2 top-10 hidden -rotate-6 scale-90 opacity-95 md:block lg:-left-6" />
               <ExercisePhone className="absolute -right-2 top-10 hidden rotate-6 scale-90 opacity-95 md:block lg:-right-6" />
               <ResultPhone className="relative z-10 scale-105" />
+              <SnappyMascot size={132} eclats className="!absolute -bottom-6 left-1/2 z-20 -translate-x-[13rem]" />
             </div>
           </div>
         </section>
@@ -199,8 +205,8 @@ export default function LandingPage() {
                 key={feature.title}
                 className="rounded-3xl border border-surface-border bg-white/70 p-6 shadow-sm"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-3xl">
-                  {feature.icon}
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft-strong text-accent">
+                  <Icone nom={feature.icon} className="h-7 w-7" />
                 </span>
                 <h2 className="mt-4 text-lg font-bold">{feature.title}</h2>
                 <p className="mt-1.5 text-sm text-muted">{feature.text}</p>
@@ -214,7 +220,7 @@ export default function LandingPage() {
           className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16"
         >
           <div className="rounded-[2rem] bg-surface px-6 py-12 sm:px-10">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent-text">
               Comment ça marche ?
             </p>
             <h2 className="mt-2 text-center text-3xl font-bold tracking-tight">
@@ -240,7 +246,7 @@ export default function LandingPage() {
           id="techno"
           className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16"
         >
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent">
+          <p className="text-center text-xs font-semibold uppercase tracking-widest text-accent-text">
             Comment c&apos;est fait
           </p>
           <h2 className="mt-2 text-center text-3xl font-bold tracking-tight">
@@ -248,8 +254,7 @@ export default function LandingPage() {
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted">
             Snap Me est pensé pour que l&apos;IA soit accessible à tous : des
-            modèles ouverts, gratuits à essayer, et tes données qui restent chez
-            toi.
+            modèles ouverts, gratuits à essayer, et un carnet qui reste chez toi.
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {TECH.map((item) => (
@@ -257,11 +262,11 @@ export default function LandingPage() {
                 key={item.name}
                 className="rounded-3xl border border-surface-border bg-white/70 p-6 shadow-sm"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-2xl">
-                  {item.icon}
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft-strong text-accent">
+                  <Icone nom={item.icon} />
                 </span>
                 <h3 className="mt-4 text-lg font-bold">{item.name}</h3>
-                <p className="text-xs font-semibold text-accent">{item.tag}</p>
+                <p className="text-xs font-semibold text-accent-text">{item.tag}</p>
                 <p className="mt-2 text-sm text-muted">{item.text}</p>
               </article>
             ))}
@@ -274,7 +279,7 @@ export default function LandingPage() {
         >
           <div className="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-amber-50 to-orange-100 px-6 py-12 sm:px-10 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent-text">
                 Démo
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight">
@@ -337,7 +342,10 @@ export default function LandingPage() {
         </section>
 
         <section className="px-5 pb-20 text-center">
-          <Wordmark className="text-4xl" />
+          <SnappyMascot size={150} eclats />
+          <div>
+            <Wordmark className="text-4xl" />
+          </div>
           <p className="mt-3 text-lg font-semibold">Snap Me arrive bientôt.</p>
           <p className="mx-auto mt-1 max-w-md text-muted">
             En attendant, la démo est ouverte : essaie-la dès maintenant.
@@ -356,7 +364,7 @@ export default function LandingPage() {
         <p className="mt-1">
           <a
             href="https://github.com/Nelge-3D/snap-me"
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-accent-text hover:underline"
           >
             Code source sur GitHub
           </a>

@@ -147,6 +147,22 @@ export function deleteSnapFromHistory(id: string): Progress {
   return updated;
 }
 
+export function toggleFavori(id: string): Progress {
+  const current = getProgress();
+  const updated = {
+    ...current,
+    snaps: current.snaps.map((s) => (s.id === id ? { ...s, favori: !s.favori } : s)),
+  };
+  saveProgress(updated);
+  return updated;
+}
+
+/** Prochain temps à débloquer, ou null si tout est ouvert. */
+export function prochainNiveau(xp: number): { level: Level; manque: number } | null {
+  const level = LEVEL_ORDER.find((l) => !isLevelUnlocked(l, xp));
+  return level ? { level, manque: LEVEL_THRESHOLDS[level] - xp } : null;
+}
+
 // Synchronisation avec React via useSyncExternalStore : la progression peut être
 // modifiée par n'importe quel composant, sans passer par un effet + setState.
 const progressListeners = new Set<() => void>();

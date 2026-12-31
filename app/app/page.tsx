@@ -1,14 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { compressImage } from "@/lib/compressImage";
-import type { DetailsResult, IdentifyResponse } from "@/lib/types";
-import { SpeakButton } from "@/components/SpeakButton";
+import type { DetailsResult, IdentifyResponse, Level } from "@/lib/types";
+import { Barre } from "@/components/Barre";
+import { CarteMot, Exemple, majuscule } from "@/components/CarteMot";
 import { ExerciseCard } from "@/components/ExerciseCard";
+import { Icone } from "@/components/Icons";
 import { LevelSelector } from "@/components/LevelSelector";
 import { Onboarding } from "@/components/Onboarding";
+import { SnappyMascot, SnappyMessage, prechargerSnappy } from "@/components/SnappyMascot";
+import { SpeakButton } from "@/components/SpeakButton";
 import { Wordmark } from "@/components/Wordmark";
+import { definirRetourAccueil, ecouterPhotos } from "@/lib/photoEnAttente";
 import {
   DAILY_SNAP_QUOTA,
   addXp,
@@ -17,11 +23,15 @@ import {
   getLevelSnapshot,
   getRemainingSnapsServerSnapshot,
   getRemainingSnapsSnapshot,
+  getSnapsServerSnapshot,
+  getSnapsSnapshot,
+  getUnlockedLevels,
   getXpServerSnapshot,
   getXpSnapshot,
   recordSnap,
   saveSnapToHistory,
   subscribeProgress,
+  toggleFavori,
 } from "@/lib/storage";
 
 type Status =
@@ -36,11 +46,16 @@ type Status =
 // messages plutôt que de laisser un texte figé, pour que l'attente se sente
 // vivante même quand elle est réellement longue.
 const THINKING_MESSAGES = [
-  "Gemma 4 regarde ta photo...",
-  "Elle identifie l'objet...",
-  "La patience, un pas de plus vers l'anglais...",
+  "Je regarde ta photo...",
+  "Je cherche le mot...",
+  "Encore un instant...",
   "Presque prêt...",
 ];
+
+const NOM_TEMPS: Record<Level, string> = { present: "présent", past: "passé", future: "futur" };
+
+const BOUTON_PRINCIPAL =
+  "flex min-h-15 w-full items-center justify-center gap-3 rounded-2xl bg-accent px-6 text-xl font-bold text-accent-foreground shadow-lg shadow-accent/25 transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 export default function Home() {
   const [status, setStatus] = useState<Status>("idle");
@@ -49,29 +64,31 @@ export default function Home() {
   const [details, setDetails] = useState<DetailsResult | null>(null);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [snapKey, setSnapKey] = useState(0);
+  const [snapId, setSnapId] = useState<string | null>(null);
+  const [debloque, setDebloque] = useState<Level | null>(null);
   const [thinkingMessageIndex, setThinkingMessageIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const exercicesRef = useRef<HTMLElement>(null);
+  // Numéro de la photo en cours : une réponse en retard, pour une photo
+  // précédente, ne doit pas s'afficher sur la nouvelle.
+  const tourRef = useRef(0);
+  const occupeRef = useRef(false);
 
-  const xp = useSyncExternalStore(
-    subscribeProgress,
-    getXpSnapshot,
-    getXpServerSnapshot
-  );
-  const remainingSnaps = useSyncExternalStore(
-    subscribeProgress,
-    getRemainingSnapsSnapshot,
-    getRemainingSnapsServerSnapshot
-  );
-  const level = useSyncExternalStore(
-    subscribeProgress,
-    getLevelSnapshot,
-    getLevelServerSnapshot
-  );
+  const xp = useSyncExternalStore(subscribeProgress, getXpSnapshot, getXpServerSnapshot);
+  const remainingSnaps = useSyncExternalStore(subscribeProgress, getRemainingSnapsSnapshot, getRemainingSnapsServerSnapshot);
+  const level = useSyncExternalStore(subscribeProgress, getLevelSnapshot, getLevelServerSnapshot);
+  const snaps = useSyncExternalStore(subscribeProgress, getSnapsSnapshot, getSnapsServerSnapshot);
 
-  function handleCorrectExercise() {
-    addXp(10);
+  const favori = snaps.find((s) => s.id === snapId)?.favori ?? false;
+
+  function handleAnswer(correct: boolean) {
+    if (!correct) return;
+    const avant = getUnlockedLevels(xp).length;
+    const ouverts = getUnlockedLevels(addXp(10).xp);
+    if (ouverts.length > avant) setDebloque(ouverts[ouverts.length - 1]);
   }
+
+  useEffect(prechargerSnappy, []);
 
   useEffect(() => {
     if (status !== "identifying") return;
@@ -79,14 +96,11 @@ export default function Home() {
       setThinkingMessageIndex((i) =>
         Math.min(i + 1, THINKING_MESSAGES.length - 1)
       );
-    }, 4000);
+    }, 2500);
     return () => clearInterval(interval);
   }, [status]);
 
-  async function fetchDetails(
-    idData: IdentifyResponse,
-    thumbnailDataUrl: string
-  ) {
+  async function fetchDetails(idData: IdentifyResponse, thumbnailDataUrl: string, tour: number) {
     setDetailsError(null);
     setStatus("detailing");
     try {
@@ -107,46 +121,57 @@ export default function Home() {
       }
 
       const detData: DetailsResult = await res.json();
-      setDetails(detData);
-      setStatus("done");
-
+      const id = crypto.randomUUID();
+      // Enregistré même si une autre photo a été prise entre-temps.
       saveSnapToHistory({
         objectEn: idData.objectEn,
         objectFr: idData.objectFr,
         ipa: idData.ipa,
         ...detData,
         level,
-        id: crypto.randomUUID(),
+        id,
         imageDataUrl: thumbnailDataUrl,
         createdAt: Date.now(),
       });
+      if (tour !== tourRef.current) return;
+      setSnapId(id);
+      setDetails(detData);
+      setStatus("done");
     } catch (err) {
       console.error(err);
+      if (tour !== tourRef.current) return;
       // Le mot est déjà affiché : un échec ici ne doit pas tout effacer.
-      setDetailsError(
-        err instanceof Error ? err.message : "Erreur inconnue"
-      );
+      setDetailsError(err instanceof Error ? err.message : "Erreur inconnue");
       setStatus("done");
     }
   }
 
   async function handleFile(file: File) {
+    if (occupeRef.current) return;
+    const tour = ++tourRef.current;
+    window.scrollTo({ top: 0 });
+    setIdentified(null);
+    setDetails(null);
+    setDetailsError(null);
+    setSnapId(null);
+    setDebloque(null);
+    setPreview(null);
+    setError(null);
     if (!canSnapToday()) {
       setError(`Tu as utilisé tes ${DAILY_SNAP_QUOTA} photos du jour. Reviens demain !`);
       setStatus("error");
       return;
     }
 
-    setError(null);
-    setDetailsError(null);
-    setIdentified(null);
-    setDetails(null);
     setThinkingMessageIndex(0);
     setStatus("compressing");
+    occupeRef.current = true;
 
+    let idData: IdentifyResponse;
+    let thumbnailDataUrl: string;
     try {
       const { apiImage, thumbnail } = await compressImage(file);
-      const thumbnailDataUrl = `data:${thumbnail.mimeType};base64,${thumbnail.base64}`;
+      thumbnailDataUrl = `data:${thumbnail.mimeType};base64,${thumbnail.base64}`;
       setPreview(thumbnailDataUrl);
 
       setStatus("identifying");
@@ -164,254 +189,320 @@ export default function Home() {
         throw new Error(body.error ?? "Erreur inconnue");
       }
 
-      const idData: IdentifyResponse = await res.json();
+      idData = await res.json();
       recordSnap();
       setIdentified(idData);
-      setSnapKey((k) => k + 1);
-
-      await fetchDetails(idData, thumbnailDataUrl);
     } catch (err) {
       console.error(err);
       setError(err instanceof Error ? err.message : "Erreur inconnue");
       setStatus("error");
+      return;
+    } finally {
+      occupeRef.current = false;
     }
+    await fetchDetails(idData, thumbnailDataUrl, tour);
   }
 
   function reset() {
+    tourRef.current++;
     setStatus("idle");
     setPreview(null);
     setIdentified(null);
     setDetails(null);
     setDetailsError(null);
     setError(null);
-    if (inputRef.current) inputRef.current.value = "";
+    setDebloque(null);
+    window.scrollTo({ top: 0 });
   }
+
+  // Photos venues du bouton de la barre de navigation, depuis n'importe quel écran.
+  const handleFileRef = useRef(handleFile);
+  useEffect(() => {
+    handleFileRef.current = handleFile;
+    // Pendant l'analyse d'une photo, « Accueil » n'interrompt rien.
+    definirRetourAccueil(() => {
+      if (!occupeRef.current) reset();
+    });
+  });
+  useEffect(() => ecouterPhotos((photo) => void handleFileRef.current(photo)), []);
 
   const isBusy = status === "compressing" || status === "identifying";
 
-  return (
-    <div className="flex min-h-full flex-1 flex-col items-center px-4 pb-24 pt-10 sm:pt-16">
-      <Onboarding />
-      <header className="mb-8 w-full max-w-sm text-center">
-        <div className="flex items-center justify-between">
-          <h1>
-            <Wordmark className="text-3xl" />
-          </h1>
-          <div className="flex items-center gap-2">
-            <motion.span
-              key={xp}
-              initial={{ scale: 1.3 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 15 }}
-              className="rounded-full bg-surface px-3 py-1 text-sm font-medium text-accent"
-            >
-              ⭐ {xp} XP
-            </motion.span>
-          </div>
-        </div>
-        <p className="mt-2 text-sm text-muted">
-          Photographie un objet autour de toi, apprends son nom en anglais.
-        </p>
-      </header>
+  const selecteurPhoto = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept="image/*"
+      capture="environment"
+      className="hidden"
+      onChange={(e) => {
+        const file = e.target.files?.[0];
+        e.target.value = "";
+        if (file) handleFile(file);
+      }}
+    />
+  );
 
-      <main
-        className={`flex w-full max-w-sm flex-1 flex-col items-center gap-6 ${
-          !identified ? "justify-center" : ""
-        }`}
-      >
-        {!identified && (
-          <>
-            <LevelSelector current={level} xp={xp} />
-
-            {preview && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="aspect-square w-full max-w-xs overflow-hidden rounded-3xl border border-surface-border bg-surface"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={preview}
-                  alt="Photo prise"
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            )}
-
-            <input
-              ref={inputRef}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleFile(file);
-              }}
-            />
-
-            <div className="flex flex-col items-center gap-3">
-              <motion.button
-                type="button"
-                disabled={isBusy || remainingSnaps === 0}
-                onClick={() => inputRef.current?.click()}
-                whileTap={{ scale: 0.92 }}
-                animate={
-                  !isBusy && remainingSnaps > 0
-                    ? { scale: [1, 1.04, 1] }
-                    : { scale: 1 }
-                }
-                transition={
-                  !isBusy && remainingSnaps > 0
-                    ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
-                    : { duration: 0.2 }
-                }
-                className="flex h-32 w-32 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-xl shadow-accent/30 disabled:opacity-60"
-                aria-label="Prendre une photo"
-              >
-                {isBusy ? (
-                  <span className="h-10 w-10 animate-spin rounded-full border-4 border-accent-foreground/40 border-t-accent-foreground" />
-                ) : (
-                  <span className="text-5xl">📸</span>
-                )}
-              </motion.button>
-              {!isBusy && (
-                <p className="text-base font-medium">Prendre une photo</p>
-              )}
-            </div>
-
-            <p className="text-xs text-muted">
-              {remainingSnaps > 0
-                ? `${remainingSnaps}/${DAILY_SNAP_QUOTA} photos aujourd'hui`
-                : "Quota du jour épuisé"}
-            </p>
-
-            <div className="h-5 text-sm text-muted">
-              {status === "compressing" && "Compression de la photo..."}
-              {status === "identifying" && (
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={thinkingMessageIndex}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {THINKING_MESSAGES[thinkingMessageIndex]}
-                  </motion.p>
-                </AnimatePresence>
-              )}
-              {status === "error" && (
-                <span className="text-red-400">{error}</span>
-              )}
-            </div>
-          </>
-        )}
-
-        {identified && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="flex w-full flex-col gap-5"
-          >
+  if (isBusy) {
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-5 pb-32 pt-8">
+        <h1 className="sr-only">Analyse de la photo</h1>
+        <div className="relative w-full">
+          <div className="aspect-square w-full overflow-hidden rounded-3xl bg-surface">
             {preview && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={preview}
-                alt={identified.objectEn}
-                className="aspect-square w-full rounded-3xl object-cover"
-              />
+              <img src={preview} alt="Ta photo" className="h-full w-full object-cover" />
             )}
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 22 }}
-              className="flex items-center gap-4 rounded-2xl bg-surface p-5"
+          </div>
+          <SnappyMascot mood="thinking" size={128} className="!absolute -bottom-9 right-3" />
+        </div>
+        <div role="status" className="mt-4 h-16 text-center">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={status === "compressing" ? "photo" : thinkingMessageIndex}
+              className="text-xl font-bold"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25 }}
             >
-              <div className="flex-1">
-                <p className="text-sm text-muted">{identified.objectFr}</p>
-                <h2 className="text-3xl font-bold text-accent">
-                  {identified.objectEn}
-                </h2>
-                <p className="mt-1 text-sm text-muted">{identified.ipa}</p>
-              </div>
-              <SpeakButton text={identified.objectEn} />
+              {status === "compressing" ? "Je prépare ta photo..." : THINKING_MESSAGES[thinkingMessageIndex]}
+            </motion.p>
+          </AnimatePresence>
+          <p className="mt-1 text-sm text-muted">Gemma 4 cherche l&apos;objet principal.</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (identified) {
+    return (
+      <main className="mx-auto w-full max-w-md flex-1 px-5 pb-32 pt-4 lg:max-w-5xl lg:pb-12 lg:pt-8">
+        {selecteurPhoto}
+        <header className="flex items-center justify-between">
+          <button type="button" onClick={reset} aria-label="Retour à l'accueil" className="-ml-3 flex h-12 w-12 items-center justify-center rounded-full hover:bg-surface">
+            <Icone nom="retour" />
+          </button>
+          <h1 className="text-lg font-bold">Résultat</h1>
+          <button
+            type="button"
+            disabled={!snapId}
+            onClick={() => snapId && toggleFavori(snapId)}
+            aria-pressed={favori}
+            aria-label={favori ? "Retirer des favoris" : "Ajouter aux favoris"}
+            className="-mr-3 flex h-12 w-12 items-center justify-center rounded-full hover:bg-surface disabled:opacity-30"
+          >
+            <Icone nom="coeur" plein={favori} className={`h-7 w-7 ${favori ? "text-accent" : ""}`} />
+          </button>
+        </header>
+
+        <div className="mt-2 grid gap-6 lg:grid-cols-2 lg:gap-10">
+          <div className="lg:sticky lg:top-8 lg:self-start">
+            {preview && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={preview} alt={identified.objectEn} className="aspect-[6/5] w-full rounded-3xl object-cover" />
+            )}
+          </div>
+
+          <div className="flex flex-col gap-5">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+              <CarteMot mot={identified} />
             </motion.div>
 
-            {status === "detailing" && (
-              <div className="flex flex-col gap-3">
-                {[0, 1, 2].map((i) => (
-                  <div
-                    key={i}
-                    className="h-14 animate-pulse rounded-2xl bg-surface"
-                  />
-                ))}
-              </div>
-            )}
-
-            {detailsError && (
-              <div className="flex flex-col items-center gap-2 rounded-2xl bg-surface p-4 text-center">
-                <p className="text-sm text-red-400">{detailsError}</p>
+            {debloque ? (
+              <SnappyMessage mood="celebrate" titre={`Bravo, le ${NOM_TEMPS[debloque]} est débloqué !`}>
+                Tes prochaines phrases seront au {NOM_TEMPS[debloque]}.
+              </SnappyMessage>
+            ) : status === "detailing" ? (
+              <SnappyMessage mood="celebrate" titre="Trouvé !">
+                J&apos;écris tes phrases, tu peux déjà écouter le mot.
+              </SnappyMessage>
+            ) : detailsError ? (
+              <SnappyMessage mood="encourage" titre="Les phrases ne sont pas arrivées">
+                <p>{detailsError}</p>
                 <button
                   type="button"
-                  onClick={() => preview && fetchDetails(identified, preview)}
-                  className="text-sm font-medium text-accent"
+                  onClick={() => preview && fetchDetails(identified, preview, tourRef.current)}
+                  className="mt-1 min-h-11 font-bold text-accent-text"
                 >
                   Réessayer
                 </button>
+              </SnappyMessage>
+            ) : null}
+
+            {status === "detailing" && (
+              <div className="flex flex-col gap-3" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-[4.75rem] animate-pulse rounded-2xl bg-surface" />
+                ))}
               </div>
             )}
 
             {details && (
               <>
-                <div className="flex flex-col gap-3">
-                  {details.sentences.map((s, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.08 }}
-                      className="flex items-center gap-3 rounded-2xl bg-surface p-4"
-                    >
-                      <div className="flex-1">
-                        <p className="text-base">{s.en}</p>
-                        <p className="text-sm text-muted">{s.fr}</p>
-                      </div>
-                      <SpeakButton text={s.en} size="sm" />
-                    </motion.div>
-                  ))}
-                </div>
+                {details.sentences.length > 0 && (
+                  <section aria-label="Exemples" className="flex flex-col gap-3">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+                      <Icone nom="exemple" className="h-5 w-5" />
+                      Exemples
+                    </p>
+                    {details.sentences.map((s, i) => (
+                      <Exemple key={i} phrase={s} />
+                    ))}
+                  </section>
+                )}
 
-                <div className="flex flex-col gap-3">
-                  {details.exercises.map((exercise, i) => (
-                    <motion.div
-                      key={`${snapKey}-${i}`}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.24 + i * 0.08 }}
-                    >
-                      <ExerciseCard
-                        exercise={exercise}
-                        onCorrect={handleCorrectExercise}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
+                {details.exercises.length > 0 && (
+                  <>
+                    <button type="button" onClick={() => exercicesRef.current?.scrollIntoView({ block: "start" })} className={BOUTON_PRINCIPAL}>
+                      Pratiquer ce mot
+                    </button>
+                    <section ref={exercicesRef} aria-label="Exercices" className="flex scroll-mt-4 flex-col gap-4">
+                      {details.exercises.map((exercise, i) => (
+                        <ExerciseCard
+                          key={`${snapId}-${i}`}
+                          exercise={exercise}
+                          numero={i + 1}
+                          total={details.exercises.length}
+                          gain="+10 XP"
+                          onAnswer={handleAnswer}
+                        />
+                      ))}
+                    </section>
+                  </>
+                )}
               </>
             )}
 
             <button
               type="button"
-              onClick={reset}
-              className="mt-2 flex h-12 items-center justify-center rounded-full border border-accent/50 text-accent transition-colors active:bg-accent/10"
+              onClick={() => inputRef.current?.click()}
+              className="flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-accent font-bold text-accent-text transition hover:bg-accent-soft active:scale-[0.98]"
             >
+              <Icone nom="camera" />
               Reprendre une photo
             </button>
-          </motion.div>
-        )}
+          </div>
+        </div>
       </main>
+    );
+  }
+
+  const utilisees = DAILY_SNAP_QUOTA - remainingSnaps;
+
+  return (
+    <main className="mx-auto w-full max-w-md flex-1 pb-32 lg:max-w-5xl lg:px-5 lg:pb-12 lg:pt-8">
+      <Onboarding />
+      {selecteurPhoto}
+
+      <header className="flex items-center justify-between px-5 pb-3 pt-6 lg:hidden">
+        <Wordmark className="text-3xl" />
+        <Xp xp={xp} />
+      </header>
+
+      <div className="relative overflow-hidden bg-accent-soft px-5 lg:rounded-3xl lg:px-10">
+        <svg viewBox="0 0 390 180" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-background lg:hidden" fill="currentColor" aria-hidden="true">
+          <path d="M0 0h390v14C340 30 300 2 240 10S120 34 0 8Z" />
+          <path d="M0 180h390v-10c-70 14-120-10-200-2S60 182 0 164Z" />
+        </svg>
+        <div className="relative flex min-h-44 items-center justify-between gap-2 lg:min-h-64">
+          <div className="py-6">
+            <h1 className="text-balance text-[1.7rem] font-extrabold leading-tight tracking-tight lg:text-5xl">Apprends avec ce que tu vois</h1>
+            <div className="mt-4 hidden lg:block">
+              <Xp xp={xp} />
+            </div>
+          </div>
+          <SnappyMascot mood={status === "error" || remainingSnaps === 0 ? "encourage" : "neutral"} size={148} eclats className="lg:mr-10 lg:scale-125" />
+        </div>
+      </div>
+
+      <div className="grid gap-7 px-5 pt-5 lg:grid-cols-2 lg:gap-10 lg:px-0 lg:pt-8">
+        <div className="flex flex-col gap-4">
+          {status === "error" && error && (
+            <p role="alert" className="rounded-2xl border-2 border-accent bg-card p-4 font-semibold">
+              {error}
+            </p>
+          )}
+          <div>
+            <button type="button" disabled={remainingSnaps === 0} onClick={() => inputRef.current?.click()} className={BOUTON_PRINCIPAL}>
+              <Icone nom="camera" className="h-8 w-8" />
+              Prendre une photo
+            </button>
+            <p className="mt-2.5 text-center text-xs text-muted">
+              Ta photo est envoyée à Google pour être reconnue. Évite les visages et les papiers personnels.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 rounded-2xl bg-accent-soft p-4">
+            <Icone nom="cible" className="h-8 w-8 text-accent" />
+            <div className="flex-1">
+              <p className="flex justify-between font-semibold">
+                <span>{remainingSnaps > 0 ? "Photos du jour" : "Photos du jour : reviens demain !"}</span>
+                <span className="font-bold">
+                  {utilisees} / {DAILY_SNAP_QUOTA}
+                </span>
+              </p>
+              <Barre valeur={utilisees} max={DAILY_SNAP_QUOTA} nom="Photos utilisées aujourd'hui" className="mt-2" />
+            </div>
+          </div>
+
+          <section aria-labelledby="grammaire">
+            <TitreSection id="grammaire" titre="Grammaire" href="/app/progres" />
+            <LevelSelector current={level} xp={xp} />
+          </section>
+        </div>
+
+        <section aria-labelledby="recents">
+          <TitreSection id="recents" titre="Mots récents" href="/app/carnet" />
+          {snaps.length === 0 ? (
+            <p className="rounded-2xl bg-surface p-5 text-muted">Ton premier mot apparaîtra ici. Commence par un objet près de toi.</p>
+          ) : (
+            <ul className="flex flex-col gap-2.5">
+              {snaps.slice(0, 4).map((snap) => (
+                <li key={snap.id} className="flex items-center gap-4 rounded-2xl bg-surface pr-4">
+                  <Link href={`/app/carnet#${snap.id}`} className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={snap.imageDataUrl} alt="" className="h-16 w-20 rounded-2xl object-cover" />
+                    <span className="min-w-0">
+                      <span className="block truncate text-lg font-bold">{majuscule(snap.objectEn)}</span>
+                      <span className="block truncate text-sm text-muted">{majuscule(snap.objectFr)}</span>
+                    </span>
+                  </Link>
+                  <SpeakButton text={snap.objectEn} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function Xp({ xp }: { xp: number }) {
+  return (
+    <motion.span
+      key={xp}
+      initial={{ scale: 1.2 }}
+      animate={{ scale: 1 }}
+      transition={{ type: "spring", stiffness: 500, damping: 15 }}
+      className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft-strong px-4 py-2 font-bold"
+    >
+      <Icone nom="eclair" plein className="h-5 w-5 text-accent" />
+      {xp} XP
+    </motion.span>
+  );
+}
+
+function TitreSection({ id, titre, href }: { id: string; titre: string; href: string }) {
+  return (
+    <div className="mb-2 flex items-center justify-between">
+      <h2 id={id} className="text-xl font-extrabold tracking-tight">{titre}</h2>
+      <Link href={href} className="flex min-h-11 items-center gap-1 font-semibold text-accent-text">
+        Voir tout
+        <span className="sr-only"> : {titre}</span>
+        <Icone nom="suite" className="h-4 w-4" />
+      </Link>
     </div>
   );
 }

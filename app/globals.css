@@ -3,29 +3,44 @@
 :root {
   --background: #fbf9fc;
   --foreground: #201927;
-  --surface: #f1edf5;
-  --surface-border: #e3dcec;
+  --card: #ffffff;
+  --surface: #f5f1f4;
+  --surface-border: #ebe3e6;
+  --track: #e6dedf;
   --accent: #ff6b35;
+  /* Même corail, plus foncé : pour les petits textes, lisibles en plein soleil. */
+  --accent-text: #c2410c;
+  --accent-soft: #fff1ec;
+  --accent-soft-strong: #ffe3d9;
   --accent-foreground: #ffffff;
-  --muted: #786e8a;
+  --muted: #6b6275;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-track: var(--track);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-strong: var(--accent-soft-strong);
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Manrope n'a pas tous les signes phonétiques : la police du système prend le relais. */
+.ipa {
+  font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
 
 .landing {

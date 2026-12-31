@@ -16,6 +16,7 @@ export type Snap = {
   exercises: Exercise[];
   level: Level;
   createdAt: number;
+  favori?: boolean; // absent des snaps enregistrés avant la refonte
 };
 
 export type Progress = {

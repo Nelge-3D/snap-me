@@ -16,7 +16,7 @@ Ce journal note ce qui a changé depuis le Hack Day, pourquoi, et ce qu'on a mes
 | Photos par jour | 5 | 10 | 5 ne suffisent pas pour tester l'application |
 | Limite d'utilisation | dans le navigateur seulement | aussi sur le serveur | N'importe qui pouvait épuiser la clé Google |
 | Google surchargé | 1 nouvel essai immédiat | 2 nouveaux essais espacés | 14 appels sur 33 ont échoué pendant la mesure |
-| Tests automatiques | 0 | 21 | Vérifier qu'une correction ne casse rien |
+| Tests automatiques | 0 | 24 | Vérifier qu'une correction ne casse rien |
 | Mesures | 6 appels, sans données gardées | outil qui enregistre chaque essai | Pouvoir prouver les chiffres annoncés |
 
 ## 31 décembre 2026
@@ -91,16 +91,43 @@ Le résultat est nettement meilleur, mais les deux séries n'ont pas eu lieu au 
 
 D'autres alertes restent, certaines de gravité élevée, dans des composants installés avec la voix Kokoro (`sharp`, `tar`). `npm audit` ne propose pas de correctif pour `sharp`. Leur effet réel sur SnapMe n'a pas encore été étudié.
 
+### 7. Les alertes de sécurité
+
+`npm audit fix`, sans rien forcer : de 15 alertes à 4. Celles qui restent viennent de composants installés avec la voix Kokoro.
+
+### 8. La refonte visuelle avec Snappy
+
+**Pourquoi.** L'application marchait, mais elle utilisait des émojis et ne donnait pas de retour vivant. L'auteur a fourni une mascotte, Snappy, et une maquette de trois écrans.
+
+**Ce qui a changé.**
+
+- Accueil, Résultat et Carnet suivent la maquette, avec les couleurs d'origine.
+- Snappy réagit : il accueille, réfléchit pendant l'analyse, fête un mot trouvé, une bonne réponse ou un temps débloqué, et encourage après une erreur. Ses mouvements s'arrêtent si l'appareil demande moins d'animations.
+- Deux écrans annoncés par la barre de la maquette existent vraiment : Réviser (exercices tirés du carnet) et Progrès.
+- Nouveaux : favoris, recherche dans le carnet, version ordinateur.
+- L'application dit maintenant que la photo part chez Google.
+
+**Choix et limites.**
+
+- La maquette montrait des niveaux « 2/3 » qui n'existent pas dans l'application. Les cartes affichent à la place l'XP réel.
+- Les petits textes orange sont plus foncés que sur la maquette, pour rester lisibles.
+- Les images de Snappy passent d'environ 900 Ko à 30 Ko chacune, sans changer son apparence.
+- La suppression d'un mot se fait dans sa fiche, plus directement sur la grille.
+- Réviser ne donne pas d'XP, pour qu'on ne puisse pas en gagner en répétant le même exercice.
+
+**Vérifié** dans un navigateur, sur écrans de 320, 390 et 1 280 pixels, avec un faux Google : photo, exercices, déblocage du passé, favoris, recherche, révision et suppression. **Pas vérifié** : un vrai téléphone, ni la voix Kokoro dans cette nouvelle version.
+
 ## Ce qui reste à faire
 
 - [ ] Comparer deux modèles de secours, puis en choisir un
 - [ ] Refaire les mesures à une autre heure, en journée
 - [ ] Photographier les 50 objets et mesurer l'exactitude
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache
-- [ ] Prévenir que les photos partent chez Google
+- [ ] Essayer la refonte sur un vrai téléphone, voix comprise
+- [ ] Refaire les captures du README
 - [ ] Essai avec 3 à 5 adultes
 
 ## Qui a fait quoi
 
-- **Louis-Gériel Ngabi** : l'idée, le produit, le choix de la licence, de la version de référence et du quota, et la mesure lancée sur son PC.
+- **Louis-Gériel Ngabi** : l'idée, le produit, le choix de la licence, de la version de référence et du quota, la mascotte et la maquette (préparées avec ChatGPT), et les mesures lancées sur son PC.
 - **Claude (Anthropic)** : l'écriture du code et des tests de cette étape, l'analyse des mesures et la rédaction de ce journal, à sa demande.

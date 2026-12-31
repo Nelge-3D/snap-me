@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import { BottomNav } from "@/components/BottomNav";
 
 export const metadata: Metadata = {
@@ -7,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {children}
+    <MotionConfig reducedMotion="user">
+      <div className="flex flex-1 flex-col lg:pl-60">{children}</div>
       <BottomNav />
-    </>
+    </MotionConfig>
   );
 }
