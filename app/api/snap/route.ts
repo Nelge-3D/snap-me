@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("Gemma call failed (identify):", err);
     return Response.json(
-      { error: "Could not identify the object. Please try again." },
+      { error: "Google ne répond pas pour le moment. Réessaie dans une minute." },
       { status: 502 }
     );
   }

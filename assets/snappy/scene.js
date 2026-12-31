@@ -1,9 +1,16 @@
-import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
-const S=576;const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setSize(S,S);r.setClearColor(0,0);r.toneMapping=T.NoToneMapping;document.body.append(r.domElement);
-const sc=new T.Scene();sc.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.42;
-const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);sc.add(l)};L(0xfff1e4,1.35,-3.5,5,6);L(0xffe9dc,.25,4,2,5);L(0xffd9bd,.7,1,5,-4);sc.add(new T.AmbientLight(0xffe6d8,.18));
-const H=2.2;const cam=new T.OrthographicCamera(-H,H,H,-H,.1,50);cam.position.set(1.0,2.7,9);cam.lookAt(0,1.98,0);
-let mx,ac={},bouche;
-window.pret=new Promise(ok=>new GLTFLoader().load("/snappy_v2.glb",g=>{sc.add(g.scene);mx=new T.AnimationMixer(g.scene);for(const a of g.animations)ac[a.name]=a;{const d=new T.Mesh(new T.CircleGeometry(.47,64),new T.MeshBasicMaterial({color:0x16181e}));d.position.set(0,0,.05);g.scene.getObjectByName("Lens_Pivot").add(d)}
-g.scene.traverse(o=>{if(o.material?.name==="Effects | warm white"){o.material=o.material.clone();o.material.color.set("#ffd27a");o.material.emissive.set("#5a3a00")}if(o.material?.name==="Effects | honey gold")o.material.color.set("#ffb02e")});bouche=g.scene.getObjectByName("Mouth_Pivot");ok(Object.keys(ac))}));
-window.image=(n,t,b)=>{mx.stopAllAction();const a=mx.clipAction(ac[n]);a.reset().play();mx.setTime(Math.min(t*ac[n].duration,ac[n].duration-1e-4));bouche.scale.multiplyScalar(b);r.render(sc,cam);bouche.scale.set(1,1,1);return r.domElement.toDataURL("image/png")};
+// Rendu « dessin animé » : une passe de couleurs à trois tons francs, une passe d'identifiants
+// (une teinte par pièce) dont rendu_toon.py tire les traits noirs.
+import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+const S=1200;const r=new T.WebGLRenderer({alpha:true,antialias:false,preserveDrawingBuffer:true});r.setSize(S,S);r.setClearColor(0,0);r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;T.ColorManagement.enabled=false;document.body.append(r.domElement);
+const sc=new T.Scene();const H=2.2,cam=new T.OrthographicCamera(-H,H,H,-H,.1,50);cam.position.set(1.0,2.7,9);cam.lookAt(0,1.98,0);
+const TON={"Snappy | orange coral":["#e04a1a","#ff6b35","#ff9468"],"Feet | tangerine":["#c93f13","#f2551f","#ff7f4d"],"Lens | warm ivory":["#e8cfba","#fff3e6","#ffffff"],"Effects | honey gold":["#f09a13","#ffbf3f","#ffd980"],"Effects | warm white":["#f0b53a","#ffd95e","#ffeaa0"]};
+const PLAT={"Lens | charcoal housing":"#3b3446","Lens | obsidian optical glass":"#17131d","Mouth | espresso":"#201927","Smile | warm tongue":"#ff8577","Lens | white glint":"#ffffff","Lens | soft glint":"#a29bb0"};
+const rgb=h=>new T.Color(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255);
+const cel=t=>new T.ShaderMaterial({uniforms:{a:{value:rgb(t[0])},b:{value:rgb(t[1])},c:{value:rgb(t[2])}},vertexShader:"varying vec3 n;void main(){n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec3 n;uniform vec3 a,b,c;void main(){vec3 m=normalize(n);float d=dot(m,normalize(vec3(-.45,.62,.64)));vec3 k=d<.30?a:b;if(d>.955)k=c;gl_FragColor=vec4(k,1.);}"});
+const plat=h=>new T.MeshBasicMaterial({color:rgb(h),toneMapped:false});
+const ID=o=>{const n=o.name,m=o.material.name;if(/hump/i.test(n))return"#ff0000";if(/camera_body|camera body/i.test(n))return"#00ff00";if(/^Foot.*L/i.test(n))return"#0000ff";if(/^Foot.*R/i.test(n))return"#ffff00";if(/ivory/.test(m))return"#00ffff";if(/Lens|Diaphragm|glint|charcoal|obsidian/.test(m))return"#ff00ff";if(/Mouth|Smile/.test(m))return"#808080";return"#ffffff"};
+const n0=o=>o.name;let mx,ac={},bouche,L=[];
+window.pret=new Promise(ok=>new GLTFLoader().load("/snappy_v2.glb",g=>{{const d=new T.Mesh(new T.CircleGeometry(.6,96),new T.MeshBasicMaterial({name:"Lens | obsidian optical glass"}));d.position.set(0,0,.03);d.name="fond";g.scene.getObjectByName("Lens_Pivot").add(d)}
+g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;if(/^(Z_|Question|Exclam)/.test(n0(o)))o.scale.multiplyScalar(/^Z_/.test(n0(o))?1.1:1.55);const id=plat(ID(o));L.push([o,PLAT[n]?plat(PLAT[n]):TON[n]?cel(TON[n]):plat({1:"#2b2534",2:"#3d3649",3:"#322b3c",4:"#443c51",5:"#2f2839",6:"#40384c"}[n.slice(-1)]||"#3b3446"),id])});
+sc.add(g.scene);mx=new T.AnimationMixer(g.scene);for(const a of g.animations)ac[a.name]=a;bouche=g.scene.getObjectByName("Mouth_Pivot");ok(L.map(l=>l[0].name))}));
+window.image=(n,t,b)=>{mx.stopAllAction();const a=mx.clipAction(ac[n]);a.reset().play();mx.setTime(Math.min(t*ac[n].duration,ac[n].duration-1e-4));bouche.scale.multiplyScalar(b);const out=[1,2].map(k=>{for(const l of L)l[0].material=l[k];r.render(sc,cam);return r.domElement.toDataURL("image/png")});bouche.scale.set(1,1,1);return out};

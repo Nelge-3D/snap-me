@@ -159,6 +159,14 @@ Prix calculé avec les jetons mesurés (1 441 + 198 en entrée, 27 + 209 en sort
 
 **Pas encore mesuré** sur le vrai Google : `npm run mesure:app` donnera le nouveau taux de réussite et le nombre d'appels au secours.
 
+### 12. Snappy en dessin animé
+
+**Pourquoi.** L'auteur trouvait la surface 3D trop lisse, comme du plastique, et les contours peu nets. Il voulait un trait noir autour de chaque forme, comme dans un dessin animé.
+
+**Comment.** Le modèle et les animations ne changent pas, seul le rendu change : trois tons francs au lieu d'un dégradé, puis un trait d'encre calculé autour de chaque pièce (corps, viseur, œil, pieds, étoiles). Le trait est plus épais à l'extérieur. Le poids reste d'environ 1 Mo pour les huit animations.
+
+Au passage, les messages d'erreur de l'API sont maintenant en français.
+
 ## Ce qui reste à faire
 
 - [ ] Mesurer l'application avec le modèle de secours
