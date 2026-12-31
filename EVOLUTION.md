@@ -111,15 +111,47 @@ D'autres alertes restent, certaines de gravité élevée, dans des composants in
 
 - La maquette montrait des niveaux « 2/3 » qui n'existent pas dans l'application. Les cartes affichent à la place l'XP réel.
 - Les petits textes orange sont plus foncés que sur la maquette, pour rester lisibles.
-- Les images de Snappy passent d'environ 900 Ko à 30 Ko chacune, sans changer son apparence.
 - La suppression d'un mot se fait dans sa fiche, plus directement sur la grille.
 - Réviser ne donne pas d'XP, pour qu'on ne puisse pas en gagner en répétant le même exercice.
 
 **Vérifié** dans un navigateur, sur écrans de 320, 390 et 1 280 pixels, avec un faux Google : photo, exercices, déblocage du passé, favoris, recherche, révision et suppression. **Pas vérifié** : un vrai téléphone, ni la voix Kokoro dans cette nouvelle version.
 
+### 9. Snappy V2, en 3D
+
+**Pourquoi.** Sur la première version, la bouche était à côté de l'œil et le visage se lisait mal. L'auteur a choisi une version centrée, puis fourni un modèle 3D avec 19 animations. L'œil se ferme comme le diaphragme d'un appareil photo.
+
+**Choix technique.** Afficher le modèle en direct aurait demandé un moteur 3D et un fichier de 1,6 Mo, lourds pour un petit téléphone et un petit forfait. Les animations sont donc calculées une fois, à l'avance, et enregistrées en huit bandes d'images de 76 à 158 Ko, chargées au besoin. Si l'appareil est en mode économie de données ou demande moins d'animations, une image fixe de 10 à 15 Ko la remplace.
+
+**Ajustements au rendu.** Bouche agrandie de 40 %, pour rester lisible en petit et se rapprocher du dessin choisi ; fond sombre ajouté derrière l'œil ; étoiles blanches rendues dorées, car invisibles sur fond clair.
+
+**Nouveau.** Snappy s'endort quand le quota du jour est épuisé. L'icône de l'application est maintenant son visage à plat : un œil et un sourire.
+
+**Limite.** On ne peut pas le faire tourner du doigt, et une nouvelle animation demande un nouveau rendu.
+
+### 10. Comparaison de trois modèles
+
+20 essais chacun, sans nouvel essai, sur les 7 mêmes photos, le 31 décembre.
+
+| | Gemma 4 26B | Gemma 4 31B | Gemini 3.1 Flash-Lite |
+|---|---|---|---|
+| Mot, médiane | 1,82 s | 28,31 s | 1,25 s |
+| Parcours complet, médiane | 7,47 s | 60,47 s | 2,49 s |
+| Parcours complet, pire cas | 8,83 s | 73,06 s | 4,36 s |
+| Parcours complets | 6 sur 20 | 7 sur 20 | 17 sur 20 |
+| Cause des échecs | surcharge (503) | surcharge, délais | quota par minute (429) |
+| Mots justes | 13 sur 13 | 13 sur 13 | 18 sur 18 |
+| Modèle ouvert | oui | oui | non |
+| Prix pour 1 000 photos | gratuit seulement | gratuit seulement | environ 0,77 $ en offre payante |
+
+Prix calculé avec les jetons mesurés (1 441 + 198 en entrée, 27 + 209 en sortie) et les tarifs publiés par Google : 0,25 $ et 1,50 $ par million de jetons.
+
+**Conclusion.** Le modèle 31B est écarté : aussi fragile et beaucoup plus lent. Flash-Lite est le meilleur candidat comme secours, mais il n'est pas ouvert. Décision à prendre par l'auteur.
+
+**Limite.** Les séries n'ont pas eu lieu à la même heure, et 7 photos faciles ne départagent pas l'exactitude.
+
 ## Ce qui reste à faire
 
-- [ ] Comparer deux modèles de secours, puis en choisir un
+- [ ] Décider du modèle de secours
 - [ ] Refaire les mesures à une autre heure, en journée
 - [ ] Photographier les 50 objets et mesurer l'exactitude
 - [ ] Afficher les phrases au fur et à mesure, garder les réponses en cache

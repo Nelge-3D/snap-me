@@ -1,13 +1,12 @@
-/* Mouvements de Snappy : ses images ne sont jamais modifiées, seule leur position bouge. */
-.snappy { display: inline-grid; place-items: center; width: var(--snappy-size, 90px); aspect-ratio: 1; flex-shrink: 0; position: relative; vertical-align: middle; }
-.snappy img { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 90%; filter: drop-shadow(0 5px 4px rgba(68, 35, 25, 0.1)); }
-.snappy[data-mood="neutral"] img { animation: snappy-idle 3.6s ease-in-out infinite; }
-.snappy[data-mood="thinking"] img { animation: snappy-think 1.8s ease-in-out infinite; }
-.snappy[data-mood="celebrate"] img { animation: snappy-celebrate 0.78s cubic-bezier(0.2, 0.65, 0.36, 1) 1; }
-.snappy[data-mood="encourage"] img { animation: snappy-encourage 0.8s ease-out 1; }
-.snappy-eclats { position: absolute; left: -9%; top: -7%; width: 34%; height: 34%; color: var(--accent); }
-@keyframes snappy-idle { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4%) rotate(-2deg); } }
-@keyframes snappy-think { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2%); } }
-@keyframes snappy-celebrate { 0% { transform: scale(1); } 18% { transform: scale(1.1, 0.88); } 45% { transform: translateY(-18%) scale(0.94, 1.06) rotate(-6deg); } 70% { transform: scale(1.06, 0.94); } 100% { transform: scale(1); } }
-@keyframes snappy-encourage { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 65% { transform: rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .snappy img { animation: none !important; } }
+/*
+ * Snappy : chaque humeur est une bande d'images rendue depuis le modèle 3D.
+ * Le cadre dépasse la case, pour laisser la place aux sauts et aux étoiles.
+ */
+.snappy { display: inline-block; width: var(--snappy-size, 90px); height: var(--snappy-size, 90px); flex-shrink: 0; position: relative; vertical-align: middle; }
+.snappy-image { position: absolute; width: 142%; aspect-ratio: 1; left: -21%; bottom: -5%; background-repeat: no-repeat; pointer-events: none; }
+.snappy-anime { background-image: var(--bande); background-size: calc(var(--images) * 100%) 100%; animation: snappy-bande var(--duree) steps(var(--images), jump-none) var(--tours) both; }
+.snappy-fixe { background-image: var(--fixe); background-size: 100% 100%; }
+.snappy-eclats { position: absolute; left: -11%; top: -4%; width: 30%; height: 30%; color: var(--accent); }
+@keyframes snappy-bande { from { background-position: 0 0; } to { background-position: 100% 0; } }
+/* Moins d'animations demandé : une image fixe, et la bande n'est pas téléchargée. */
+@media (prefers-reduced-motion: reduce) { .snappy-anime { background-image: var(--fixe); background-size: 100% 100%; animation: none; } }

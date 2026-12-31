@@ -34,8 +34,8 @@ export default function Progres() {
       <h1 className="text-3xl font-extrabold tracking-tight">Progrès</h1>
       <SnappyMessage
         className="mt-5"
-        size={96}
-        mood={suivant ? "neutral" : "celebrate"}
+        size={84}
+        mood={suivant ? "neutral" : "levelup"}
         titre={suivant ? `Encore ${suivant.manque} XP pour débloquer ${NOM_TEMPS[suivant.level]}` : "Tu as débloqué tous les temps !"}
       >
         {suivant ? "Chaque exercice réussi sur une nouvelle photo rapporte 10 XP." : "Continue à agrandir ton carnet."}

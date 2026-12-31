@@ -95,7 +95,7 @@ export default function Carnet() {
     <main className="mx-auto w-full max-w-md flex-1 px-5 pb-32 pt-6 lg:max-w-5xl lg:pb-12 lg:pt-8">
       <header className="flex items-end justify-between">
         <h1 className="pb-5 text-3xl font-extrabold tracking-tight">Carnet</h1>
-        <SnappyMascot size={96} eclats className="relative z-10 -mb-3 mr-4" />
+        <SnappyMascot size={84} eclats className="relative z-10 -mb-1 mr-5" />
       </header>
       <div className="flex items-center gap-4 rounded-2xl bg-accent-soft p-4">
         <Icone nom="progres" className="h-7 w-7 text-accent" />

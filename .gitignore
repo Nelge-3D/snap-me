@@ -52,5 +52,6 @@ next-env.d.ts
 # photos du test d'exactitude (personnelles), les résultats chiffrés restent suivis
 /mesures/photos/
 
-# kit source de la mascotte (5 Mo) : seules les images allégées de /public/mascot sont publiées
+# kits sources de la mascotte : seules les images allégées de /public/mascot sont publiées
 /public/SnapMe_Snappy_Kit/
+/public/Snappy_V2_Kit/

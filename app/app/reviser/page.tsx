@@ -62,7 +62,7 @@ export default function Reviser() {
           <SnappyMascot
             key={fini ? "fini" : "debut"}
             mood={!fini ? "neutral" : justes === serie.length ? "celebrate" : "encourage"}
-            size={168}
+            size={150}
             eclats={!fini || justes === serie.length}
           />
           <p role="status" className="mt-2 text-2xl font-extrabold">

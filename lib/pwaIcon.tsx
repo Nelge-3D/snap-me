@@ -1,41 +1,17 @@
 import { ImageResponse } from "next/og";
 
-const SPARKLE =
-  "M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z";
-
+// Icône : le visage de Snappy, de face et à plat. Trois formes seulement, pour
+// rester lisible en tout petit : le corps (tout le carré), l'œil et le sourire.
 export function renderAppIcon(px: number, cornerRadius = 0) {
-  const big = Math.round(px * 0.64);
-  const small = Math.round(px * 0.24);
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          background: "#201927",
-          borderRadius: cornerRadius,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <div style={{ display: "flex", marginRight: Math.round(px * 0.05) }}>
-          <svg width={big} height={big} viewBox="0 0 24 24">
-            <path d={SPARKLE} fill="#FF6B35" />
-          </svg>
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            top: Math.round(px * 0.2),
-            right: Math.round(px * 0.2),
-            display: "flex",
-          }}
-        >
-          <svg width={small} height={small} viewBox="0 0 24 24">
-            <path d={SPARKLE} fill="#FBBF24" />
-          </svg>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ff6b35", borderRadius: cornerRadius, overflow: "hidden" }}>
+        <svg width={px} height={px} viewBox="0 0 100 100">
+          <circle cx="50" cy="42" r="27" fill="#fbeee2" />
+          <circle cx="50" cy="42" r="19" fill="#201927" />
+          <ellipse cx="43" cy="35" rx="6" ry="4.5" fill="#ffffff" />
+          <path d="M36 77 Q50 89 64 77" fill="none" stroke="#201927" strokeWidth="6.5" strokeLinecap="round" />
+        </svg>
       </div>
     ),
     { width: px, height: px },

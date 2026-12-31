@@ -88,7 +88,7 @@ export default function Home() {
     if (ouverts.length > avant) setDebloque(ouverts[ouverts.length - 1]);
   }
 
-  useEffect(prechargerSnappy, []);
+  useEffect(() => prechargerSnappy("thinking"), []);
 
   useEffect(() => {
     if (status !== "identifying") return;
@@ -165,6 +165,8 @@ export default function Home() {
 
     setThinkingMessageIndex(0);
     setStatus("compressing");
+    // Pendant l'attente, on prépare la suite.
+    prechargerSnappy("discovery", "celebrate", "encourage");
     occupeRef.current = true;
 
     let idData: IdentifyResponse;
@@ -310,11 +312,11 @@ export default function Home() {
             </motion.div>
 
             {debloque ? (
-              <SnappyMessage mood="celebrate" titre={`Bravo, le ${NOM_TEMPS[debloque]} est débloqué !`}>
+              <SnappyMessage mood="levelup" titre={`Bravo, le ${NOM_TEMPS[debloque]} est débloqué\u00A0!`}>
                 Tes prochaines phrases seront au {NOM_TEMPS[debloque]}.
               </SnappyMessage>
             ) : status === "detailing" ? (
-              <SnappyMessage mood="celebrate" titre="Trouvé !">
+              <SnappyMessage mood="discovery" titre="Trouvé !">
                 J&apos;écris tes phrases, tu peux déjà écouter le mot.
               </SnappyMessage>
             ) : detailsError ? (
@@ -412,7 +414,7 @@ export default function Home() {
               <Xp xp={xp} />
             </div>
           </div>
-          <SnappyMascot mood={status === "error" || remainingSnaps === 0 ? "encourage" : "neutral"} size={148} eclats className="lg:mr-10 lg:scale-125" />
+          <SnappyMascot mood={remainingSnaps === 0 ? "sleep" : status === "error" ? "encourage" : "greet"} size={136} eclats={remainingSnaps > 0} className="mr-1 lg:mr-14 lg:scale-125" />
         </div>
       </div>
 
@@ -437,8 +439,8 @@ export default function Home() {
             <Icone nom="cible" className="h-8 w-8 text-accent" />
             <div className="flex-1">
               <p className="flex justify-between font-semibold">
-                <span>{remainingSnaps > 0 ? "Photos du jour" : "Photos du jour : reviens demain !"}</span>
-                <span className="font-bold">
+                <span>{remainingSnaps > 0 ? "Photos du jour" : "Quota atteint, à demain\u00A0!"}</span>
+                <span className="whitespace-nowrap font-bold">
                   {utilisees} / {DAILY_SNAP_QUOTA}
                 </span>
               </p>

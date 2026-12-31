@@ -72,7 +72,7 @@ export function Onboarding() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-col items-center text-center">
-              <SnappyMascot size={132} eclats />
+              <SnappyMascot mood="greet" size={116} className="mt-6" />
               <h2 id="bienvenue" className="mt-3 text-2xl font-extrabold tracking-tight">
                 Salut, moi c&apos;est Snappy !
               </h2>
