@@ -1,0 +1,9 @@
+/* L'écran d'attente : le viseur fait la mise au point, une lueur parcourt la photo. */
+.analyse-viseur { position: absolute; left: 2.5%; top: 0.55rem; width: 95%; color: var(--second); animation: analyse-mise-au-point 1.8s ease-in-out infinite alternate; }
+.analyse-balayage { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%); animation: analyse-balayage 2.2s ease-in-out infinite; }
+/* Durée inconnue : la barre va et vient au lieu d'annoncer un faux pourcentage. */
+.analyse-attente { width: 40%; animation: analyse-attente 1.1s ease-in-out infinite alternate; }
+@keyframes analyse-mise-au-point { from { transform: scale(1.02); } to { transform: scale(0.97); } }
+@keyframes analyse-balayage { from { transform: translateY(-65%); } to { transform: translateY(65%); } }
+@keyframes analyse-attente { from { transform: translateX(0); } to { transform: translateX(150%); } }
+@media (prefers-reduced-motion: reduce) { .analyse-viseur, .analyse-attente { animation: none; } .analyse-balayage { display: none; } }

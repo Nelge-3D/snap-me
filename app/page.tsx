@@ -13,7 +13,8 @@ import {
 export const metadata: Metadata = {
   title: "Snap Me - apprends l'anglais avec ce que tu vois",
   description:
-    "Photographie un objet autour de toi, découvre son nom en anglais, écoute-le prononcer et progresse du présent au futur. Bientôt disponible.",
+    "Photographie un objet autour de toi, découvre son nom en anglais, écoute-le prononcer et progresse du présent au futur. Essaie la démo gratuite.",
+  alternates: { canonical: "/" },
 };
 
 const NAV = [

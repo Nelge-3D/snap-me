@@ -9,7 +9,8 @@ export const contentType = "image/png";
 
 const ORANGE = "#FF6B35";
 const INK = "#201927";
-const MUTED = "#786e8a";
+const SECOND = "#0F4C5C";
+const MUTED = "#5b5366";
 const DISPLAY = "Space Grotesk";
 const BODY = "Manrope";
 
@@ -65,156 +66,22 @@ async function loadFonts() {
 export default async function OgImage() {
   const { display, body } = await loadFonts();
 
+  const snappy = await readFile(join(process.cwd(), "assets", "snappy", "partage.png"), "base64");
+
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          fontFamily: BODY,
-          background:
-            "linear-gradient(135deg, #fff1e6 0%, #fbf9fc 55%, #fff7e0 100%)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 80px",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", width: 680 }}>
+      <div style={{ width: "100%", height: "100%", fontFamily: BODY, background: "#e0edef", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 70px 0 80px" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: 640 }}>
           <Wordmark fontSize={64} />
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: 30,
-              fontFamily: DISPLAY,
-              fontSize: 64,
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: -2,
-              color: INK,
-            }}
-          >
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 30, fontFamily: DISPLAY, fontSize: 66, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, color: INK }}>
             <span>Apprends l&apos;anglais</span>
-            <span style={{ color: ORANGE }}>avec ce que tu vois.</span>
+            <span style={{ color: SECOND }}>avec ce que tu vois.</span>
           </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: 28,
-              fontSize: 28,
-              fontWeight: 500,
-              lineHeight: 1.4,
-              color: MUTED,
-            }}
-          >
-            Photographie un objet, découvre son mot en anglais, écoute-le
-            prononcer.
-          </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: 34,
-              fontSize: 22,
-              fontWeight: 500,
-              color: MUTED,
-            }}
-          >
-            Gemma 4 + Kokoro-82M · Hackathon Libreville 2026
+          <div style={{ display: "flex", marginTop: 28, fontSize: 28, fontWeight: 500, lineHeight: 1.4, color: MUTED }}>
+            Photographie un objet, découvre son mot en anglais, écoute-le prononcer.
           </div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            width: 300,
-            height: 520,
-            background: "#fbf9fc",
-            border: `10px solid ${INK}`,
-            borderRadius: 54,
-            padding: "40px 22px 22px",
-            transform: "rotate(4deg)",
-            boxShadow: "0 30px 60px rgba(255,107,53,0.25)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Wordmark fontSize={26} />
-            <div
-              style={{
-                display: "flex",
-                padding: "4px 12px",
-                borderRadius: 20,
-                background: "#f1edf5",
-                fontSize: 16,
-                fontWeight: 500,
-                color: ORANGE,
-              }}
-            >
-              40 XP
-            </div>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              flex: 1,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <div style={{ display: "flex", marginBottom: 28 }}>
-              {["Présent", "Passé", "Futur"].map((label, i) => (
-                <div
-                  key={label}
-                  style={{
-                    display: "flex",
-                    padding: "6px 12px",
-                    margin: "0 4px",
-                    borderRadius: 20,
-                    fontSize: 15,
-                    fontWeight: 500,
-                    background: i === 0 ? ORANGE : "transparent",
-                    border: `2px solid ${i === 0 ? ORANGE : "#cfc7da"}`,
-                    color: i === 0 ? "#ffffff" : MUTED,
-                  }}
-                >
-                  {label}
-                </div>
-              ))}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 150,
-                height: 150,
-                borderRadius: 75,
-                background: ORANGE,
-              }}
-            >
-              <Sparkle px={78} color="#ffffff" />
-            </div>
-            <div
-              style={{
-                display: "flex",
-                marginTop: 22,
-                fontSize: 20,
-                fontWeight: 500,
-                color: INK,
-              }}
-            >
-              Prendre une photo
-            </div>
-          </div>
-        </div>
+        <img src={`data:image/png;base64,${snappy}`} alt="" height={400} width={357} />
       </div>
     ),
     {

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { compressImage } from "@/lib/compressImage";
 import type { DetailsResult, IdentifyResponse, Level } from "@/lib/types";
 import { Barre } from "@/components/Barre";
 import { CarteMot, Exemple, majuscule } from "@/components/CarteMot";
+import { EcranAnalyse } from "@/components/EcranAnalyse";
 import { ExerciseCard } from "@/components/ExerciseCard";
 import { Icone } from "@/components/Icons";
 import { LevelSelector } from "@/components/LevelSelector";
@@ -248,33 +249,12 @@ export default function Home() {
 
   if (isBusy) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-5 pb-32 pt-8">
-        <h1 className="sr-only">Analyse de la photo</h1>
-        <div className="relative w-full">
-          <div className="aspect-square w-full overflow-hidden rounded-3xl bg-surface">
-            {preview && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview} alt="Ta photo" className="h-full w-full object-cover" />
-            )}
-          </div>
-          <SnappyMascot mood="thinking" size={128} className="!absolute -bottom-9 right-3" />
-        </div>
-        <div role="status" className="mt-4 h-16 text-center">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={status === "compressing" ? "photo" : thinkingMessageIndex}
-              className="text-xl font-bold"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25 }}
-            >
-              {status === "compressing" ? "Je prépare ta photo..." : THINKING_MESSAGES[thinkingMessageIndex]}
-            </motion.p>
-          </AnimatePresence>
-          <p className="mt-1 text-sm text-muted">Je cherche l&apos;objet principal.</p>
-        </div>
-      </main>
+      <EcranAnalyse
+        photo={preview}
+        etape={status === "compressing" ? 0 : 1}
+        message={status === "compressing" ? "Je prépare ta photo..." : THINKING_MESSAGES[thinkingMessageIndex]}
+        snaps={snaps}
+      />
     );
   }
 

@@ -194,6 +194,14 @@ Le secours a répondu 11 fois sur 40 (6 mots, 5 séries de phrases).
 
 **Lisibilité.** Le blanc sur orange n'avait qu'un contraste de 2,8, sous le minimum de 4,5 recommandé. Le texte des boutons est maintenant à l'encre foncée : 6,0. ChatGPT, consulté par l'auteur, avait signalé ce défaut.
 
+### 15. L'attente, le partage et la recherche
+
+**L'écran d'attente.** L'auteur le trouvait vide. La photo est maintenant dans un viseur, Snappy saute quand on le touche, et trois étapes montrent où on en est. Après 3 secondes, l'application demande un mot déjà dans le carnet : l'attente sert à réviser. La barre va et vient, car la durée est inconnue : pas de faux pourcentage.
+
+**Partage et recherche.** L'image affichée quand on partage le lien montre le nouveau Snappy. `robots.txt` et `sitemap.xml` aident Google à trouver le site. Le nom complet de l'application installée devient « Snap Me - anglais en photo ».
+
+**Limite.** Une autre application s'appelle déjà SnapMe sur l'App Store (photos par IA). Le nom seul sera difficile à trouver.
+
 ## Ce qui reste à faire
 
 - [ ] Refaire les mesures à une autre heure, en journée
@@ -202,6 +210,8 @@ Le secours a répondu 11 fois sur 40 (6 mots, 5 séries de phrases).
 - [ ] Essayer la refonte sur un vrai téléphone, voix comprise
 - [ ] Refaire les captures du README
 - [ ] Essai avec 3 à 5 adultes
+- [ ] Déclarer le site dans Google Search Console
+- [ ] Plus tard : application Android, puis iPhone
 
 ## Qui a fait quoi
 

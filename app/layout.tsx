@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { spaceGrotesk } from "@/lib/fonts";
 import { manrope } from "@/lib/landingFonts";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#ff6b35",
+  themeColor: "#fdfcfa",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://snap-me-omega.vercel.app"),
+  metadataBase: new URL(SITE),
+  applicationName: "Snap Me",
   appleWebApp: { capable: true, title: "Snap Me", statusBarStyle: "default" },
   title: "Snap Me - apprends l'anglais avec tes photos",
   description:
